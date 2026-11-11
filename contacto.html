@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <meta
+      name="description"
+      content="Contacta con Daniel Rojas, Ingeniero Técnico en Informática de Sistemas - Full Stack."
+    />
+    <title>Contacto - Daniel Rojas</title>
+    <link
+      rel="icon"
+      href="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html"
+        ><img
+          class="logo"
+          src="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
+          alt="Logo del portfolio: iniciales DR en fondo azul"
+      /></a>
+      <nav class="header-nav">
+        <ul class="header-menu">
+          <li><a href="index.html#index-about">About</a></li>
+          <li><a href="#">Skills</a></li>
+          <li><a href="#">Cheatsheets</a></li>
+          <li><a href="#">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <button
+        class="menu-hamburguesa"
+        id="menu-hamburguesa"
+        aria-label="Menú de navegación principal"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <main>
+      <h1 class="title">Contacto</h1>
+      <form action="#" method="POST" class="formulario">
+        <fieldset>
+          <legend>Datos Personales</legend>
+          <div>
+            <label for="contacto-nombre">Nombre:</label>
+            <input
+              id="contacto-nombre"
+              type="text"
+              name="contacto-nombre"
+              placeholder="Daniel Rojas"
+              required
+            />
+          </div>
+          <div>
+            <label for="contacto-email">Email:</label>
+            <input
+              id="contacto-email"
+              type="email"
+              name="contacto-email"
+              placeholder="ejemplo@gmail.com"
+              required
+            />
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Mensaje</legend>
+          <div>
+            <label for="contacto-asunto">Asunto:</label>
+            <input
+              id="contacto-asunto"
+              type="text"
+              name="contacto-asunto"
+              required
+            />
+          </div>
+          <div>
+            <label for="contacto-mensaje">Mensaje:</label>
+            <textarea
+              name="contacto-mensaje"
+              id="contacto-mensaje"
+              cols="30"
+              rows="10"
+              required
+            ></textarea>
+          </div>
+        </fieldset>
+        <div class="formilario-botones">
+          <button type="submit">Enviar</button>
+          <button type="reset">Borrar</button>
+        </div>
+      </form>
+    </main>
+    <footer class="footer">
+      <p>&copy;Daniel Rojas López - Todos los derechos reservados.</p>
+    </footer>
+  </body>
+</html>

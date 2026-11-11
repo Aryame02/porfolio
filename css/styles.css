@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --color-primary: #2c3e50;
+  --color-secondary: #3498db;
+  --color-accent: #e74c3c;
+  --color-white: white;
+  --color-light-grey: #ecf0f1;
+  --font-size-xs: 0.5rem;
+  --font-size-s: 0.75rem;
+  --font-size-m: 1rem;
+  --font-size-l: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-xxl: 1.75rem;
+  --font-size-xxxl: 2rem;
+  --spacing-xs: 0.5rem;
+  --spacing-s: 0.75rem;
+  --spacing-m: 1rem;
+  --spacing-l: 1.25rem;
+  --spacing-xl: 1.5rem;
+  --spacing-xxl: 1.75rem;
+  --spacing-xxxl: 2rem;
+  --header-height: 50px;
+  --border-radius: 8px;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-light-grey);
+}
+
+.header {
+  position: fixed;
+  display: flex;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background-color: var(--color-white);
+  box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
+  color: var(--color-primary);
+}
+
+.header-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.header-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 var(--spacing-xxxl);
+  gap: var(--spacing-xxxl);
+  max-width: 600px;
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+}
+
+.header-menu a {
+  position: relative;
+  font-weight: 600;
+  padding-bottom: var(--spacing-xs);
+  transition: all 0.3s ease;
+}
+
+.header-menu a:hover {
+  color: var(--color-secondary);
+}
+
+.header-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--color-secondary);
+  transition: width 0.3s ease;
+}
+
+.header-menu a:hover::after {
+  width: 100%;
+}
+
+.menu-hamburguesa {
+  display: none;
+  border: none;
+  background: none;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  justify-content: center;
+  cursor: pointer;
+}
+
+.menu-hamburguesa span {
+  background-color: var(--color-primary);
+  height: 3px;
+  width: 30px;
+}
+
+main {
+  margin: var(--header-height) auto 0 auto;
+  padding: var(--spacing-xxxl);
+  flex: 1;
+  max-width: 1000px;
+}
+
+.index-about article {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-primary);
+}
+
+.foto-personal {
+  width: 100%;
+  border-radius: var(--border-radius);
+}
+
+.index-about h1 {
+  font-size: var(--font-size-xxl);
+  font-weight: bold;
+  padding: var(--spacing-s) 0;
+}
+
+.index-about h2 {
+  font-size: var(--font-size-l);
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.index-about p {
+  font-size: var(--font-size-m);
+  padding: var(--spacing-m) 0;
+}
+
+.title {
+  font-size: var(--font-size-xxl);
+  font-weight: bold;
+  padding: var(--spacing-xs) 0;
+  border-bottom: 3px solid var(--color-secondary);
+  width: fit-content;
+  color: var(--color-primary);
+}
+
+.formulario {
+  padding: var(--spacing-xxxl);
+  margin: var(--spacing-xxxl) auto;
+  box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-white);
+  border-radius: var(--border-radius);
+  color: var(--color-primary);
+}
+
+.formulario legend {
+  font-size: var(--font-size-l);
+  border-bottom: 3px solid var(--color-secondary);
+  margin-bottom: var(--spacing-m);
+  font-weight: 600;
+}
+
+.formulario fieldset,
+.formulario button {
+  margin: var(--spacing-m) 0;
+}
+
+.formulario label {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.formulario input,
+.formulario textarea {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  width: 100%;
+  font-size: var(--font-size-m);
+}
+
+.formulario textarea {
+  resize: none;
+}
+
+.formilario-botones {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-m);
+}
+
+.formilario-botones button {
+  border: none;
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  padding: var(--spacing-s) var(--spacing-xxl);
+  font-weight: bold;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.formilario-botones button:hover {
+  transform: translateY(-3px);
+  background-color: var(--color-primary);
+}
+
+.footer {
+  padding: var(--spacing-xxxl);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  justify-content: center;
+}
+
+.footer p {
+  padding: 0 var(--spacing-xxxl);
+}
+
+@media (max-width: 576px) {
+  .menu-hamburguesa {
+    display: flex;
+  }
+
+  .header-menu {
+    display: none;
+  }
+}
