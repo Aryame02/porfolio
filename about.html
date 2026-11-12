@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <meta
+      name="description"
+      content="Portfolio profesional de Daniel Rojas, Ingeniero Técnico en Informática de Sistemas - Full Stack."
+    />
+    <title>Portfolio - Daniel Rojas</title>
+    <link
+      rel="icon"
+      href="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html"
+        ><img
+          class="logo"
+          src="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
+          alt="Logo del portfolio: iniciales DR en fondo azul"
+      /></a>
+      <nav class="header-nav">
+        <ul class="header-menu">
+          <li><a href="about.html">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#cheatsheets">Cheatsheets</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <button
+        class="menu-hamburguesa"
+        id="menu-hamburguesa"
+        aria-label="Menú de navegación principal"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <main class="about">        
+        <section class="sobre-mi">
+            <h1 class="title">Sobre mi</h1>
+            <p>CV completo, experiencia, educación y forma de trabajar.</p>
+            <article>
+                <div class="polaroid">
+                    <img src="https://res.cloudinary.com/gzec1bvi/image/upload/v1794422153/Portfolio_Retrato.jpg" alt="Retrato ilustrado de estilo digital de un hombre con cabello castaño oscuro liso, mirada frontal y camiseta negra estampada sobre un fondo geométrico azul turquesa">
+                    <div>
+                        <h2>Daniel</h2>
+                    </div>
+                </div>
+                <div class="datos">
+                    <div class="informacion">
+                        <h2>Daniel Rojas López</h2>
+                        <h3 class="texto-destacado">
+                            FullStack Developer & Ingeniero Técnico en Informática de Sistemas
+                        </h3>
+                        <p>Soy desarrollador frontend con más de 10 años de experiencia profesional especializado en el sector de iGaming y plataformas web reguladas de alta conmplejidad. Me enfoco en construir interfaces sólidas, mantenibles y orientadas al usuario - tanto en arquitecturas modernas con React y TypeScript como en entornos enterprise legacy -, asegurando el cumplimiento normativo, la integración fluida con APIs de negocio y la estabilidad en producción. Trabajo combinando criterio de producto y ejecución técnica: desde la maquetación responsive y el diseño de componentes hasta la gestión de releases, la observabilidad y el code review como estándar de calidad. Me apasiona mantener un código limpio, optimizar flujos de trabajo con herramientas de IA y colaborar de forma rigurosa en equipos multidisciplinares e internacionales.</p>
+                    </div>
+                    <div class="link-redes">
+                        <a href="https://github.com/Aryame02" target="_blank">GitHub</a>
+                        <a href="https://es.linkedin.com/" target="_blank">LinkedIn</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <section class="experiencia">
+            <h2 class="title">Experiencia</h2>
+            <article>
+                <h3><span class="texto-destacado">Sportradar:</span> Frontend Developer</h3>
+                <p><small>mar 2016 - sept 2026</small></p>
+                <ul>
+                    <li>Desarrollo y evolución de plataformas de apuestas deportivas y casino online (B2C multi-región y B2B embebido).</li>
+                    <li>Desarrollo de interfaz y lógica frontend utilizando React 18, TypeScript, Redux, JavaScript (ES6+), Web Components (Lit) y HTML5/CSS3 responsive.</li>
+                    <li>Integración y desarrollo de componentes para el sportsbook B2B embebido (Orako) en arquitectura iframe/PAM: Bet Builder, Betslip con cuotas en tiempo real vía brokers, y la sección media de la página de eventos (LMT, estadísticas y streaming desde Figma).</li>
+                    <li>Desarrollo y mantenimiento del website multi-región (Efbet) cubriendo mercados regulados (España, Rumanía, Bulgaria, Serbia y COM).</li>
+                    <li>Implementación de funcionalidades clave de cumplimiento regulatorio y juego responsable (DGOJ), destacando el Monthly Summary (informe mensual con exportación PDF) y la ejecución técnica del shutdown seguro de mercados regulados.</li>
+                    <li>Integración de pasarelas de pago (Safecharge, Paysafecard, Toppay, transferencias bancarias) y múltiples proveedores de casino (Amusnet/EGT, Pragmatic Play, Evolution, Game2Slot).</li>
+                    <li>Configuración multi-entorno/multi-regulación (Web.config), extensión de servicios server-side y ajuste de payloads en APIs de registro (Texas API / RUD).</li>
+                    <li>Gestión de releases a producción (más de 30 despliegues UAT/PROD y hotfixes) y ownership en el ciclo de vida del software.</li>
+                    <li>Garantía de calidad y seguridad mediante más de 15 code reviews formales, remediación de vulnerabilidades (Mend / SonarQube) y desarrollo de tests unitarios (Jest / React Testing Library).</li>
+                    <li>Implementación de observabilidad RUM con New Relic, refactorización de analítica en Google Tag Manager y optimización de flujos de desarrollo (DevEx) asistidos por IA (Cursor AI).</li>
+                </ul>
+                <p><strong>Logro destacable:</strong> Orquestación y despliegue exitoso de más de 30 releases de producción y hotfixes críticos en plataformas multi-región de alta exigencia, garantizando un uptime continuo y el cumplimiento normativo estricto en mercados europeos.</p>
+            </article>
+        </section>
+        <section class="educacion">
+            <h2 class="title">Educación</h2>
+            <article>
+                <h3><span class="texto-destacado">The Bridge | Digital Talent Accelerator:</span> Bootcamp Desarrollo Web Full Stack con IA</h3>
+                <p><small>2027</small></p>
+                <ul>
+                    <li>Formación intensiva en desarrollo de aplicaciones web de principio a fin e integración de inteligencia artificial aplicada al flujo de desarrollo y arquitectura de software.</li>
+                    <li>Maquetación avanzada e interfaces dinámicas responsivas en frontend (HTML5, CSS3, JavaScript, React.js).</li>
+                    <li>Creación y diseño de servidores, gestión de datos, APIs REST y arquitectura backend (Node.js, bases de datos).</li>
+                    <li>Integración práctica de herramientas de Inteligencia Artificial (asistencia en código, refactorización y desarrollo asistido por IA) en todo el ciclo de vida del producto.</li>
+                    <li>Desarrollo de proyectos reales Full Stack de impacto (individuales y en equipos multidisciplinares) bajo metodologías agiles.</li>
+                </ul>
+            </article>
+            <article>
+                <h3><span class="texto-destacado">Universidad de Cádiz (UCA):</span> Ingeniería Técnica en Informática de Sistemas</h3>
+                <p><small>2015</small></p>
+                <p>Titulación universitaria en fundamentos de la ingeniería informática, arquitectura de computadores, análisis de sistemas, bases de datos y desarrollo de software.</p>
+            </article>
+            <article>
+                <h3><span class="texto-destacado">Centro Superior de Lenguas Modernas (CSLM - UCA):</span> Certificación de Idiomas — Alemán Nivel B2 (CEFR)</h3>
+                <p><small>2015</small></p>
+                <p>Acreditación de nivel intermedio-alto de competencia lingüística en idioma alemán según el Marco Común Europeo de Referencia para las lenguas.</p>
+            </article>        
+        </section>
+        <section class="valores">
+            <h2 class="title">Valores y enfoque</h2>
+            <div>
+                <article>
+                    <h3 class="texto-destacado">Clean Code & Front-End Craftsmanship</h3>
+                    <p>Código legible, mantenible y fuertemente tipado (TypeScript, React 18, Web Components). Priorizo estándares, arquitectura de componentes modular y refactor continuo para garantizar plataformas escalables sin deuda técnica.</p>
+                </article>
+                <article>
+                    <h3 class="texto-destacado">Product, Compliance & User First</h3>
+                    <p>Construyo pensando en el usuario y en el negocio: UX responsiva, accesibilidad y rendimiento en cliente, siempre garantizando el cumplimiento estricto de restricciones legales y normativas internacionales (DGOJ, juego responsable).</p>
+                </article>
+                <article>
+                    <h3 class="texto-destacado">Quality & Security Gate</h3>
+                    <p>Priorizo la estabilidad en producción: cultura rigurosa de code review, remediación proactiva de vulnerabilidades (Mend, SonarQube) y cobertura con tests unitarios (Jest, React Testing Library) para evitar regresiones.</p>
+                </article>
+                <article>
+                    <h3 class="texto-destacado">End-to-End Ownership & Release Management</h3>
+                    <p>Me responsabilizo del ciclo de vida completo del software: desde la maquetación y contratos de API hasta la parametrización multi-entorno (Web.config), gestión de despliegues (UAT/PROD), hotfixes y monitorización en tiempo real (New Relic).</p>
+                </article>
+                <article>
+                    <h3 class="texto-destacado">DevEx & AI-Augmented Workflow</h3>
+                    <p>Integro activamente la Inteligencia Artificial (Cursor AI, MCP) en mi día a día para acelerar el desarrollo, automatizar refactorizaciones complejas, mejorar la documentación y optimizar los entornos de trabajo del equipo.</p>
+                </article>
+                <article>
+                    <h3 class="texto-destacado">Adaptabilidad & Resiliencia Técnica</h3>
+                    <p>Cómodo navegando entre sistemas enterprise legacy y arquitecturas modernas basadas en micro-frontends/iframes. Soluciono retos técnicos en entornos complejos con pragmatismo y foco en resultados medibles.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+      <ul>
+        <li><a href="https://github.com/Aryame02" target="_blank">GitHub</a></li>
+        <li><a href="https://es.linkedin.com/" target="_blank">LinkedIn</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <p>Hecho con <span class="corazon-latiendo">&#10084;</span> por Dani</p>
+      <p>&copy;Daniel Rojas López - FullStack Developer & Ingeniero Técnico en Informática de Sistemas</p>
+    </footer>
+    <script src="./js/main.js"></script>
+    </body>
+</html>
