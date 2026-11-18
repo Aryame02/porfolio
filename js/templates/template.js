@@ -1,0 +1,41 @@
+const header = `
+    <a href="index.html">
+        <img
+        class="logo"
+        src="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
+        alt="Logo del portfolio: iniciales DR en fondo azul"
+        />
+    </a>
+    <nav class="header-nav">
+    <ul class="header-menu">
+        <li><a href="about.html">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#cheatsheets">Cheatsheets</a></li>
+        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+    </nav>
+    <button
+        class="menu-hamburguesa"
+        id="menu-hamburguesa"
+        aria-label="Menú de navegación principal"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+`;
+
+const footer = `
+      <ul>
+        <li><a href="https://github.com/Aryame02" target="_blank">GitHub</a></li>
+        <li><a href="https://es.linkedin.com/" target="_blank">LinkedIn</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <p>Hecho con <span class="corazon-latiendo">&#10084;</span> por Dani</p>
+      <p>&copy;Daniel Rojas López - FullStack Developer & Ingeniero Técnico en Informática de Sistemas</p>
+`;
+
+export { header, footer };
