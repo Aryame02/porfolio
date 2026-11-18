@@ -32,6 +32,14 @@
   50% {transform: scale(1);}
 }
 
+small {
+  font-size: var(--font-size-s);
+}
+
+strong {
+  font-weight: bold;
+}
+
 body {
   font-family: 'Roboto', sans-serif;
   line-height: 1.5;
@@ -235,7 +243,7 @@ main {
 
 .about p,
 .about ul {
-  font-weight: var(--font-size-m);
+  font-size: var(--font-size-m);
 }
 
 .about ul li {
@@ -284,14 +292,15 @@ main {
   display: flex;
   flex-direction: column;
   max-width: 500px;
-  h3 {
-    padding-bottom: var(--spacing-l);
-  }
+}
+
+.sobre-mi article .informacion h3 {
+  padding-bottom: var(--spacing-l);
 }
 
 .index-about .link-redes {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
 }
 
 .link-redes {
@@ -310,8 +319,8 @@ main {
   border-radius: var(--border-radius);
   border: 2px solid var(--color-secondary);
   transition: all 0.3s ease;
-  height: 46px;
-  width: 100px;
+  min-height: 46px;
+  min-width: 100px;
   text-align: center;
 }
 
@@ -328,23 +337,19 @@ main {
   padding: var(--spacing-l);
   border-radius: var(--border-radius);
   margin: var(--spacing-xl) 0;
+}
 
-  p, ul {
-    margin-bottom: var(--spacing-l);
-  }
+.experiencia article p,
+.experiencia article ul,
+.educacion article p,
+.educacion article ul {
+  margin-bottom: var(--spacing-l);
+}
 
-  p small {
-    font-size: var(--font-size-s);
-  }
-
-  p strong {
-    font-weight: bold;
-  }
-
-  li {
-    padding-left: var(--spacing-l);
-    margin-left: var(--spacing-l);
-  }
+.experiencia article li,
+.educacion article li {
+  padding-left: var(--spacing-l);
+  margin-left: var(--spacing-l);
 }
 
 .texto-destacado {
@@ -409,7 +414,7 @@ footer ul {
   padding: var(--spacing-xs);
 }
 
-@media (max-width: 576px) {
+@media (max-width: 768px) {
   .menu-hamburguesa {
     display: flex;
   }
@@ -430,15 +435,3 @@ footer ul {
   }
 }
 
-@media (max-width: 768px) {
-  .sobre-mi article {
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
-  }
-  
-  .valores div {
-    display: flex;
-    flex-direction: column;
-  }
-}
