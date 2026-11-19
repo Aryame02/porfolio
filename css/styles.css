@@ -6,6 +6,10 @@
   --color-accent: #e74c3c;
   --color-white: white;
   --color-light-grey: #ecf0f1;
+  --color-polaroid-background: white;
+  --color-polaroid-text: #2c3e50;
+  --font-color-white: white;
+  --font-color-dark: #2c3e50;
   --font-size-xs: 0.5rem;
   --font-size-s: 0.75rem;
   --font-size-m: 1rem;
@@ -32,12 +36,35 @@
   50% {transform: scale(1);}
 }
 
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 small {
   font-size: var(--font-size-s);
 }
 
 strong {
   font-weight: bold;
+}
+
+.invisible {
+  display: none;
+}
+
+.no-transition {
+  transition: none;
+}
+
+body.dark-mode {
+  --color-white: #1B2B4D;
+  --color-light-grey: #1f283b;
+  --font-color-dark: white;
 }
 
 body {
@@ -47,6 +74,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   background-color: var(--color-light-grey);
+  transition: all 0.3s ease;
 }
 
 .header {
@@ -58,8 +86,10 @@ body {
   height: var(--header-height);
   background-color: var(--color-white);
   box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
-  color: var(--color-primary);
+  color: var(--font-color-dark);
   z-index: 1000;
+  justify-content: space-between;
+  padding-right: var(--spacing-s);
 }
 
 .header-nav {
@@ -137,7 +167,7 @@ main {
 .index-about article {
   display: flex;
   flex-direction: column;
-  color: var(--color-primary);
+  color: var(--font-color-dark);
 }
 
 .foto-personal {
@@ -169,7 +199,7 @@ main {
   padding: var(--spacing-xs) 0;
   border-bottom: 3px solid var(--color-secondary);
   width: fit-content;
-  color: var(--color-primary);
+  color: var(--font-color-dark);
 }
 
 .formulario {
@@ -178,7 +208,7 @@ main {
   box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
   background-color: var(--color-white);
   border-radius: var(--border-radius);
-  color: var(--color-primary);
+  color: var(--font-color-dark);
 }
 
 .formulario legend {
@@ -219,7 +249,7 @@ main {
 .formulario-botones button {
   border: none;
   background-color: var(--color-secondary);
-  color: var(--color-white);
+  color: var(--font-color-white);
   padding: var(--spacing-s) var(--spacing-xxl);
   font-weight: bold;
   border-radius: var(--border-radius);
@@ -233,7 +263,7 @@ main {
 }
 
 .about {
-  color: var(--color-primary);
+  color: var(--font-color-dark);
 }
 
 .about h3 {
@@ -270,6 +300,11 @@ main {
   box-shadow: 3px 3px 3px 3px rgba(0, 0, 0, 0.1);
   border-radius: var(--border-radius);
   margin: 0 auto;
+}
+
+body.dark-mode .sobre-mi article .polaroid{
+  background-color: var(--color-polaroid-background);
+  color: var(--color-polaroid-text);
 }
 
 .polaroid div {
@@ -313,7 +348,7 @@ main {
 .link-redes a {
   background-color: var(--color-secondary);
   padding: var(--spacing-s) var(--spacing-xl);
-  color: var(--color-white);
+  color: var(--font-color-white);
   font-weight: bold;
   font-size: var(--font-size-s);
   border-radius: var(--border-radius);
@@ -386,10 +421,26 @@ main {
   padding-bottom: var(--spacing-l);
 }
 
+.boton-modo {
+  background-color: transparent;
+  border: none;
+}
+
+.icono-theme {
+  height: 40px;
+  width: auto;
+  cursor: pointer;
+  transition: all 1s ease;
+}
+
+.icono-theme:hover {
+  transform: rotate(45deg);
+}
+
 .footer {
   padding: var(--spacing-xxxl);
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--font-color-white);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -419,8 +470,63 @@ footer ul {
     display: flex;
   }
 
+  .menu-hamburguesa span {
+    background-color: var(--font-color-dark);
+  }
+
+  .header-nav.active {
+    right: 0;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: flex-start;
+    margin-top: var(--header-height);
+    position: fixed;
+    right: -100vh;
+    width: auto;
+    transition: right 0.3s ease;
+  }
+
   .header-menu {
-    display: none;
+    flex-direction: column;
+    width: fit-content;
+    gap: 0;
+    background-color: var(--color-white);
+    padding: 0;
+  }
+
+  .header-menu li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 2px solid var(--color-light-grey);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .header-menu li:first-child {
+    border-top: 2px solid var(--color-light-grey);
+  }
+
+  .header-menu li:last-child {
+    border-bottom: none;
+  }
+
+  .header-menu li:hover {
+    background-color: var(--color-secondary);
+  }
+
+  .header-menu a {    
+    padding: var(--spacing-s) var(--spacing-xxl);
+    display: block;
+  }
+
+  .header-menu a:hover {
+    color: inherit;
+  }
+
+  .header-menu a:hover::after {
+    width: 0%;
   }
 
   .sobre-mi article {
