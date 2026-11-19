@@ -31,7 +31,6 @@ const darkMode = () => {
     //Evento para el botón del modo claro-oscuro
     darkModeButton.addEventListener("click", ()=>{
         isDark = !isDark;
-        document.body.classList.toggle("dark-mode");
         localStorage.setItem('isDark', isDark);
         isDarkMode(isDark);
     });
