@@ -3,22 +3,22 @@ const menu = () => {
     const menuNav = document.querySelector("#header-nav");
     const links = menuNav.querySelectorAll("ul li");
 
-    menuHamburguesa.addEventListener("click", ()=>{
+    menuHamburguesa.addEventListener("click", (event)=>{
+        event.stopPropagation();
         menuNav.classList.toggle("active");
     });
 
     //Cerrar el menú cuando se haga click en un enlace del menú
     links.forEach((link) => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", (event) => {
+            event.stopPropagation();
             menuNav.classList.remove("active");
         });
     });
 
     //Cerrar el menú si hacemos click fuera del menú
     document.addEventListener("click", (event) => {
-        if (!menuHamburguesa.contains(event.target) && !menuNav.contains(event.target)) {
-            menuNav.classList.remove("active");
-        }
+        menuNav.classList.remove("active");
     });
 }
 

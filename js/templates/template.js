@@ -9,7 +9,7 @@ const header = `
     <nav id="header-nav" class="header-nav">
         <ul class="header-menu">
             <li><a href="about.html">About</a></li>
-            <li><a href="#skills">Skills</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
             <li><a href="#cheatsheets">Cheatsheets</a></li>
             <li><a href="#recursos">Recursos</a></li>
             <li><a href="contacto.html">Contacto</a></li>
