@@ -11,7 +11,7 @@ const header = `
             <li><a href="about.html">About</a></li>
             <li><a href="index.html#skills">Skills</a></li>
             <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
-            <li><a href="index.html#recursos">Recursos</a></li>
+            <li><a href="recursos.html">Recursos</a></li>
             <li><a href="contacto.html">Contacto</a></li>
         </ul>
     </nav>
