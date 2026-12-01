@@ -19,7 +19,286 @@
     </head>
     <body>
         <header id="main-header" class="header"></header>
-        <main></main>
+        <nav id="cheatsheets-menu"class="cheatsheets-menu">
+            <a data-id="reset" href="#css-reset">Reset</a>
+            <a data-id="selectores" href="#css-selectores">Selectores</a>
+            <a data-id="variables" href="#css-variables">Variables</a>
+            <a data-id="caja" href="#css-caja">Caja</a>
+            <a data-id="flexbox" href="#css-flexbox">Flexbox</a>
+            <a data-id="responsive" href="#css-responsive">Responsive</a>
+            <a data-id="animaciones" href="#css-animaciones">Animaciones</a>
+            <a data-id="checklist" href="#css-checklist">Checklist</a>
+        </nav>
+        <main class="cheatsheets">
+            <h1 class="title">CSS3</h1>
+            <p>Una guía de referencia rápida para <strong>CSS3</strong>, que abarca desde la preparación del <strong>reset</strong> e importación de variables hasta maquetación con <strong>Flexbox</strong>, diseño <strong>responsive (Mobile First)</strong> y animaciones fluidas.</p>
+            <section>
+                <article id="css-reset">
+                    <h2>1. Reset Inicial y Reglas Base</h2>
+                    <p>Un reset de CSS permite eliminar inconsistencias entre distintos navegadores y establecer una base sólida de estilos.</p>
+                    <pre>
+<code>/* Reset global de box-sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos base para el cuerpo */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+/* Imágenes responsivas por defecto */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Enlaces limpios */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+                        </code>
+                    </pre>
+                    <ol>
+                        <li>box-sizing: border-box: Asegura que el padding y el borde no aumenten el tamaño total asignado al elemento.</li>
+                        <li>margin: 0 en body: Elimina el margen predeterminado que incluyen los navegadores por defecto.</li>
+                        <li>max-width: 100% en img: Evita que las imágenes se desborden de sus contenedores padres.</li>
+                    </ol>
+                </article>
+                <article id="css-selectores">
+                    <h2>2. Selectores y Especificidad</h2>
+                    <p>Los selectores definen qué elementos HTML recibirán los estilos. La especificidad determina qué regla se aplica en caso de conflicto.</p>
+                    <pre>
+<code>/* Selector de etiqueta */
+p { color: #333; }
+
+/* Selector de clase (recomendado para reutilizar) */
+.card { padding: 16px; }
+
+/* Selector de ID (alta especificidad, usar con moderación) */
+#header { background: #f5f5f5; }
+
+/* Hijo directo (solo primer nivel) */
+.nav &gt; a { padding: 10px; }
+
+/* Pseudo-clases (estados interactivos) */
+a:hover { text-decoration: underline; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Selector de atributos */
+input[type="email"] { border-color: #3a8de0; }
+                            </code>
+                        </pre>
+                    <ol>
+                        <li>Orden de especificidad: !important &gt; #id &gt; .clase / :pseudo-clase &gt; etiqueta.</li>
+                        <li>Buenas prácticas: Se recomienda usar clases (.class) para estilos visuales reutilizables en lugar de IDs (#id).</li>
+                        <li>Pseudo-clases: Permiten aplicar estilos según el estado interactivo del usuario (:hover, :focus, :disabled).</li>
+                    </ol>
+                </article>
+                <article id="css-variables">
+                    <h2>3. Variables CSS (Custom Properties) y Colores</h2>
+                    <p>Las variables CSS permiten centralizar valores reutilizables como paletas de colores, fuentes y espaciados.</p>
+                    <pre>
+<code>/* Declaración global en la raíz */
+:root {
+    --bg-main: #ffffff;
+    --text-color: #1a1a1a;
+    --primary-color: #3a8de0;
+    --muted-color: #666666;
+    --border-color: #e6e6e6;
+}
+
+/* Uso de variables */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.subtext {
+    color: var(--muted-color);
+}</code>
+                        </pre>
+                    <ol>
+                        <li>:root: Pseudo-clase que representa la raíz del documento, ideal para definir variables globales.</li>
+                        <li>Sintaxis var(--nombre): Permite invocar la variable en cualquier propiedad CSS.</li>
+                        <li>Mantenibilidad: Facilita la creación de temas claros/oscuros y el mantenimiento de marcas corporativas.</li>
+                    </ol>
+                </article>
+                <article id="css-caja">
+                    <h2>4. Modelo de Caja (Box Model) y Posicionamiento</h2>
+                    <p>El Box Model define el espacio físico de cada elemento (contenido, padding, borde y margen) y el posicionamiento su ubicación en el documento.</p>
+                    <pre>
+<code>/* Modelo de Caja */
+.box {
+    margin: 20px;       /* Espacio por fuera */
+    padding: 16px;      /* Espacio por dentro */
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+/* Referencia para posicionamiento absoluto */
+.parent {
+    position: relative;
+}
+
+/* Posición absoluta respecto al padre */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* Pegado en el flujo al hacer scroll */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}</code>
+                        </pre>
+                    <ol>
+                        <li>Margin vs Padding: Margin es el espacio exterior transparente; padding es el espacio interior entre contenido y borde.</li>
+                        <li>position: relative: Sirve como punto de anclaje de referencia para sus hijos con position: absolute.</li>
+                        <li>position: sticky: Combina comportamiento relativo y fijo cuando el usuario realiza scroll.</li>
+                    </ol>
+                </article>
+                <article>
+                    <h2 id="css-flexbox">5. Layouts con Flexbox</h2>
+                    <p>Flexbox es un modelo de diseño unidimensional perfecto para alinear y distribuir elementos en filas o columnas.</p>
+                    <pre>
+<code>/* Contenedor Flex */
+.flex-container {
+    display: flex;
+    justify-content: space-between; /* Alineación eje principal */
+    align-items: center;         /* Alineación eje cruzado */
+    gap: 16px;                   /* Espacio entre ítems */
+}
+
+/* Contenedor multidireccional responsivo */
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Ítem flexible que se adapta */
+.flex-item {
+    flex: 1 1 250px; /* crecer | encoger | base inicial */
+}
+
+/* Centrado perfecto vertical y horizontal */
+.center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}</code>
+                        </pre>
+                    <ol>
+                        <li>justify-content: Controla la distribución en el eje principal (horizontal por defecto).</li>
+                        <li>align-items: Controla la alineación en el eje transversal (vertical por defecto).</li>
+                        <li>gap: Reemplaza los márgenes manuales entre elementos flexibles.</li>
+                    </ol>
+                </article>
+                <article css="css-responsive">
+                    <h2>6. Diseño Adaptable (Responsive y Media Queries)</h2>
+                    <p>Permite adaptar la disposición y tamaño de los componentes a distintos tamaños de pantalla mediante la estrategia Mobile First.</p>
+                    <pre>
+<code>/* Estilos base (Móviles / Mobile First) */
+.layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Pantallas medianas (Tablets: 768px o más) */
+@media (min-width: 768px) {
+    .layout {
+        flex-direction: row;
+    }
+    
+    .sidebar {
+        width: 280px;
+    }
+
+    .main-content {
+        flex: 1;
+    }
+}
+
+/* Pantallas grandes (Escritorio: 1024px o más) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+}</code>
+                        </pre>
+                    <ol>
+                        <li>Filosofía Mobile First: Se escriben primero los estilos sencillos para móvil y se amplían con min-width.</li>
+                        <li>@media (min-width: ...): Ejecuta el bloque CSS solo cuando la pantalla alcanza o supera esa anchura.</li>
+                        <li>Contenedor centrado: max-width + margin: 0 auto limita y centra el contenido en pantallas anchas.</li>
+                    </ol>
+                </article>
+                <article id="css-animaciones">
+                    <h2>7. Transformaciones, Transiciones y Animaciones</h2>
+                    <p>Efectos visuales fluidos gestionados por hardware (GPU) para mejorar la experiencia de usuario e interactividad.</p>
+                    <pre>
+<code>/* Transición suave en hover */
+.card-hover {
+    transform: translateY(0);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyframes para animación continua */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Aplicación de animación (Loader) */
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #e6e6e6;
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}</code>
+                        </pre>
+                    <ol>
+                        <li>transform y opacity: Se procesan en la GPU, evitando recalcular el layout de la página para obtener 60 FPS.</li>
+                        <li>transition: Define la duración y aceleración de cambios de estado (como :hover o :focus).</li>
+                        <li>@keyframes: Define los pasos clave (porcentajes de 0% a 100%) de una secuencia animada.</li>
+                    </ol>
+                </article>
+                <article id="css-checklist">
+                    <h2>8. Checklist Rápido de Buenas Prácticas CSS</h2>
+                    <p>Principios esenciales para escribir código CSS limpio, rápido de cargar y fácil de mantener.</p>
+                    <ol>
+                        <li>Reset inicial: Incluir siempre el patrón de box-sizing: border-box y margin: 0 en el body.</li>
+                        <li>Mobile First: Diseñar desde la pantalla más pequeña hacia la más grande con @media (min-width).</li>
+                        <li>Uso de Clases: Evitar abusar de IDs (#id) para estilos y preferir nombres de clase (.class) reutilizables.</li>
+                        <li>Separación de archivos: Vincular hojas de estilo externas mediante la etiqueta &lt;link rel="stylesheet"&gt;.</li>
+                    </ol>
+                </article>
+            </section>
+        </main>
         <footer id="main-footer" class="footer"></footer>
     </body>
 </html>

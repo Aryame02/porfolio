@@ -26,6 +26,7 @@
   --spacing-xxl: 1.75rem;
   --spacing-xxxl: 2rem;
   --header-height: 50px;
+  --cheatsheet-header-height: 50px;
   --border-radius: 8px;
 }
 
@@ -44,6 +45,16 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+html:has(.cheatsheets) {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--cheatsheet-header-height) + var(--header-height));
 }
 
 small {
@@ -644,6 +655,88 @@ body.dark-mode .resource-card {
   width: auto;
 }
 
+.cheatsheets {
+  color: var(--font-color-dark);
+  margin-top: var(--header-height);
+}
+
+.cheatsheets-menu {
+  position: sticky;
+  top: var(--header-height);
+  height: var(--cheatsheet-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  background-color: var(--color-light-grey);
+  box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.4);
+  flex-wrap: wrap;
+  gap: var(--spacing-m);
+}
+
+.dark-mode .cheatsheets-menu {
+  background-color: var(--color-secondary);
+}
+
+.cheatsheets-menu a {
+  position: relative;
+  font-weight: 300;
+  transition: color 0.3s ease, border 0.2s ease;
+  color: var(--font-color-dark);
+}
+
+.cheatsheets-menu a:hover::after {
+    width: 100%;
+}
+
+.cheatsheets-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--font-color-dark);
+    transition: width 0.3s ease;
+}
+
+.cheatsheets-menu a.active {
+  border-top: 3px solid var(--font-color-dark);
+  border-bottom: 3px solid var(--font-color-dark);
+}
+
+.cheatsheets p {
+  padding: var(--spacing-m) 0;
+}
+
+.cheatsheets h2 {
+  padding: var(--spacing-xxxl) 0 var(--spacing-xs) 0;
+  font-size: var(--font-size-l);
+  font-weight: bold;
+  color: var(--color-secondary);
+}
+
+pre {
+  color: white;
+  background-color: black;
+  padding: var(--spacing-m);
+  border-left: 3px solid var(--color-secondary);
+  margin: var(--spacing-m);
+}
+
+.cheatsheets ol {
+  padding: 0 var(--spacing-xxxl);
+}
+
+.cheatsheets ol li {
+  list-style-type: disc;
+}
+
+code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 768px) {
   .menu-hamburguesa {
     display: flex;
@@ -719,6 +812,14 @@ body.dark-mode .resource-card {
   .valores div {
     display: flex;
     flex-direction: column;
+  }
+
+  .cheatsheets-menu {
+    display: none;
+  }
+
+  .cheatsheets {
+    margin-top: var(--header-height);
   }
 }
 

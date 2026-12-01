@@ -2,7 +2,7 @@ import { header, footer } from './templates/template.js';
 import { darkMode } from './utils/darkMode.js';
 import { menu } from './utils/menu.js';
 import { getSkills } from './utils/skillsList.js';
-import { cheatsheetCards } from './utils/cheatsheetsList.js';
+import { cheatsheetCards, cheatsheetMenuClick } from './utils/cheatsheetsList.js';
 import { resourcesGenerator } from './utils/resourcesGenerator.js';
 
 //Cargamos el header y el footer
@@ -26,8 +26,11 @@ menu();
 //Cargar skills
 getSkills();
 
-//Cargar sheatsheet cards
+//Cargar cheatsheet cards
 cheatsheetCards();
+
+//Cargamos los eventListener del menú de cheatsheet
+cheatsheetMenuClick();
 
 //Cargamos los recursos
 const resourcesNav = document.querySelector("#resources-nav");

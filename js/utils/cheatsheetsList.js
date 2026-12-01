@@ -17,4 +17,21 @@ const cheatsheetCards = () => {
     }
 };
 
-export { cheatsheetCards };
+const cheatsheetMenuClick = () => {
+    const cheatSheetMenu = document.querySelector("#cheatsheets-menu");
+    if (cheatSheetMenu) {
+        cheatSheetMenu.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const links = cheatSheetMenu.querySelectorAll("a");
+            links.forEach((link) => {
+                if (link.dataset.id === event.target.dataset.id) {
+                    link.classList.add("active");
+                } else {
+                    link.classList.remove("active");
+                }
+            });
+        });
+    }
+}
+
+export { cheatsheetCards, cheatsheetMenuClick };

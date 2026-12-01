@@ -19,7 +19,241 @@
     </head>
     <body>
         <header id="main-header" class="header"></header>
-        <main></main>
+        <nav id="cheatsheets-menu"class="cheatsheets-menu">
+            <a data-id="fundamentos" href="#js-fundamentos">Fundamentos</a>
+            <a data-id="funciones" href="#js-funciones">Funciones</a>
+            <a data-id="arrays" href="#js-arrays">Arrays</a>
+            <a data-id="sintaxis" href="#js-sintaxis">Sintaxis</a>
+            <a data-id="dom" href="#js-dom">DOM</a>
+            <a data-id="asincronia" href="#js-asincronia">Asincronía</a>
+            <a data-id="storage" href="#js-storage">Storage</a>
+            <a data-id="checklist" href="#js-checklist">Checklist</a>
+        </nav>
+        <main class="cheatsheets">
+            <h1 class="title">JavaScript (ES6+)</h1>
+            <p>Una guía de referencia rápida para <strong>JavaScript (ES6+)</strong>, que abarca desde la declaración de variables y funciones flecha hasta la manipulación del <strong>DOM</strong>, consumo de <strong>APIs (Async/Await)</strong> y almacenamiento local con <strong>LocalStorage</strong>.</p>
+            <section>
+                <article id="js-fundamentos">
+                <h2>1. Variables y Tipos de Datos</h2>
+                <p>JavaScript utiliza let y const con alcance de bloque para almacenar datos primitivos y complejos de forma segura.</p>
+                <pre>
+<code>// Declaración de variables (Evitar 'var')
+const pi = 3.1416; // Inmutable (no reasignable)
+let edad = 25;     // Mutable (reasignable)
+
+// Tipos de datos primitivos
+const texto = "Hola JavaScript"; // String
+const numero = 42;               // Number
+const activo = true;             // Boolean
+let indefinido;                  // Undefined (sin valor asignado)
+const nulo = null;               // Null (ausencia intencional de valor)
+
+// Comparación estricta vs no estricta
+console.log(5 == "5");  // true (compara solo valor)
+console.log(5 === "5"); // false (compara valor y tipo - RECOMENDADO)
+console.log(5 !== "5"); // true</code>
+                    </pre>
+                <ol>
+                    <li>const por defecto: Usa const para todas las variables a menos que necesites reasignar su valor con let.</li>
+                    <li>Scope de bloque: const y let respetan el alcance dentro de llaves {}, mientras que var tiene scope de función.</li>
+                    <li>Comparación estricta ===: Evalúa tanto el tipo de dato como el contenido, evitando conversiones implícitas no deseadas.</li>
+                </ol>
+                </article>
+                <article id="js-funciones">
+                <h2>2. Funciones y Arrow Functions</h2>
+                <p>Las funciones flecha (Arrow Functions) proporcionan una sintaxis concisa y mantienen el contexto léxico de 'this'.</p>
+                <pre>
+<code>// Función tradicional
+function sumar(a, b) {
+    return a + b;
+}
+
+// Arrow function equivalente
+const sumarFlecha = (a, b) =&gt; a + b;
+
+// Arrow function con un solo parámetro (paréntesis opcionales)
+const duplicar = n =&gt; n * 2;
+
+// Retorno implícito de objetos (requiere envolver en paréntesis)
+const crearUsuario = (nombre, rol) =&gt; ({ nombre, rol });
+
+console.log(sumarFlecha(10, 5)); // 15
+console.log(crearUsuario("Ana", "admin")); // { nombre: "Ana", rol: "admin" }</code>
+                    </pre>
+                <ol>
+                    <li>Sintaxis limpia: Las funciones de una sola línea no requieren la palabra clave return ni llaves.</li>
+                    <li>Uso recomendado: Las arrow functions son ideales para callbacks en métodos de arrays y eventos.</li>
+                    <li>Comportamiento de 'this': Las arrow functions no crean su propio contexto 'this', heredan el del ámbito exterior.</li>
+                </ol>
+                </article>
+                <article id="js-arrays">
+                <h2>3. Métodos de Arrays y Objetos</h2>
+                <p>Los métodos funcionales de array permiten iterar, transformar y filtrar colecciones sin mutar los datos originales.</p>
+                <pre>
+<code>const numeros = [1, 2, 3, 4, 5];
+const usuarios = [
+    { id: 1, nombre: "Ana", activo: true },
+    { id: 2, nombre: "Carlos", activo: false },
+    { id: 3, nombre: "María", activo: true }
+];
+
+// map(): Transforma cada elemento devolviendo un nuevo array
+const dobles = numeros.map(n =&gt; n * 2); // [2, 4, 6, 8, 10]
+
+// filter(): Filtra elementos según una condición booleana
+const activos = usuarios.filter(u =&gt; u.activo); // [{Ana}, {María}]
+
+// find(): Devuelve el primer elemento que cumple la condición
+const carlos = usuarios.find(u =&gt; u.id === 2);
+
+// reduce(): Acumula los elementos en un único valor
+const sumaTotal = numeros.reduce((acc, n) =&gt; acc + n, 0); // 15
+
+// Métodos estáticos de Objetos
+const usuario = { id: 101, alias: "dev_pro" };
+console.log(Object.keys(usuario));   // ["id", "alias"]
+console.log(Object.values(usuario)); // [101, "dev_pro"]
+console.log(Object.entries(usuario));// [["id", 101], ["alias", "dev_pro"]]</code>
+                    </pre>
+                <ol>
+                    <li>map vs forEach: map devuelve un nuevo array transformado; forEach solo ejecuta código sin retornar nada.</li>
+                    <li>Inmutabilidad: Métodos como map, filter y reduce no modifican el array original.</li>
+                    <li>Object.entries(): Facilita la iteración de clave-valor en objetos mediante bucles for...of.</li>
+                </ol>
+                </article>
+                <article id="js-sintaxis">
+                <h2>4. Desestructuración y Spread Operator</h2>
+                <p>Sintaxis moderna de ES6+ para desempaquetar, duplicar y combinar colecciones de datos eficientemente.</p>
+                <pre>
+<code>// Desestructuración de Objetos
+const cliente = { id: 50, nombre: "Elena", rol: "editora" };
+const { nombre, rol: puesto } = cliente; // Renombra 'rol' a 'puesto'
+
+// Desestructuración de Arrays
+const frutas = ["manzana", "platano", "naranja"];
+const [primera, segunda] = frutas;
+
+// Operador Spread (...) en Objetos (copia e inmutabilidad)
+const usuarioBase = { tema: "oscuro", lang: "es" };
+const usuarioActualizado = { ...usuarioBase, lang: "en", premium: true };
+
+// Operador Spread en Arrays
+const listaA = [1, 2];
+const listaB = [3, 4];
+const combinada = [...listaA, ...listaB, 5]; // [1, 2, 3, 4, 5]
+
+// Parámetro Rest (...)
+const sumarTodos = (...nums) =&gt; nums.reduce((acc, n) =&gt; acc + n, 0);</code>
+                    </pre>
+                <ol>
+                    <li>Desestructuración: Permite extraer propiedades directamente a variables individuales con síntesis clara.</li>
+                    <li>Copia superficial con Spread: {...objeto} o [...array] crea duplicados evitando modificar las referencias originales.</li>
+                    <li>Parámetro Rest: Captura múltiples argumentos pasados a una función en un único array.</li>
+                </ol>
+                </article>
+                <article id="js-dom">
+                <h2>5. Manipulación del DOM y Eventos</h2>
+                <p>Acceso a la estructura dinámica del documento HTML para modificar contenidos, estilos y escuchar interacciones del usuario.</p>
+                <pre>
+<code>// Seleccionar elementos del DOM
+const titulo = document.querySelector("#titulo-principal");
+const botones = document.querySelectorAll(".btn-accion");
+
+// Modificar contenido y estilos seguros
+titulo.textContent = "Nuevo Título Dinámico";
+titulo.classList.add("destacado"); // Manejo de clases CSS
+
+// Crear e insertar elementos
+const nuevoLi = document.createElement("li");
+nuevoLi.textContent = "Elemento Creado";
+document.querySelector("#lista").append(nuevoLi);
+
+// Escuchar eventos e interceptar formularios
+const formulario = document.querySelector("#mi-form");
+formulario.addEventListener("submit", (e) =&gt; {
+    e.preventDefault(); // Evita el recargado de página por defecto
+    const inputNombre = document.querySelector("#nombre");
+    console.log("Enviado:", inputNombre.value);
+    inputNombre.value = ""; // Limpiar campo
+});</code>
+                    </pre>
+                <ol>
+                    <li>textContent vs innerHTML: Priorizar textContent para evitar vulnerabilidades XSS al insertar texto.</li>
+                    <li>classList: Métodos add, remove y toggle permiten alterar estilos de forma limpia gestionando clases CSS.</li>
+                    <li>e.preventDefault(): Indispensable en eventos 'submit' de formulario para manejar el envío con JavaScript asíncrono.</li>
+                </ol>
+                </article>
+                <article id="js-asincronia">
+                <h2>6. Asincronía, Promesas y Fetch API</h2>
+                <p>Gestión de peticiones de red y operaciones no bloqueantes utilizando sintaxis moderna de Async/Await.</p>
+                <pre>
+<code>// Función asíncrona con manejo de errores try...catch
+async function obtenerDatos(url) {
+    try {
+        const respuesta = await fetch(url);
+        
+        // Comprobar manualmente el estado HTTP (fetch no falla en 404/500)
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP: ${respuesta.status}`);
+        }
+
+        const datos = await respuesta.json();
+        console.log("Datos recibidos:", datos);
+        return datos;
+    } catch (error) {
+        console.error("Fallo en la petición:", error.message);
+    } finally {
+        console.log("Operación asíncrona finalizada.");
+    }
+}
+
+// Llamada a la función asíncrona
+obtenerDatos("https://api.example.com/usuarios");</code>
+                    </pre>
+                <ol>
+                    <li>Async / Await: Permite escribir código asíncrono con apariencia síncrona, mejorando la legibilidad sobre .then().</li>
+                    <li>Validación con respuesta.ok: fetch solo rechaza la promesa ante fallos de red; las respuestas 404 o 500 requieren verificación manual.</li>
+                    <li>Bloque finally: Se ejecuta siempre (éxito o error), ideal para ocultar spinners o indicadores de carga.</li>
+                </ol>
+                </article>
+                <article id="js-storage">
+                <h2>7. LocalStorage y Almacenamiento Web</h2>
+                <p>Persistencia de datos en el navegador del cliente utilizando almacenamiento clave-valor con serialización JSON.</p>
+                <pre>
+<code>// Guardar datos simples (String)
+localStorage.setItem("tema", "oscuro");
+
+// Guardar estructuras complejas (Objetos / Arrays) mediante JSON.stringify
+const configuracion = { notificaciones: true, volumen: 80 };
+localStorage.setItem("config", JSON.stringify(configuracion));
+
+// Leer y parsear datos guardados
+const temaGuardado = localStorage.getItem("tema");
+const configRaw = localStorage.getItem("config");
+const configObjeto = configRaw ? JSON.parse(configRaw) : {};
+
+// Eliminar un elemento o limpiar todo
+localStorage.removeItem("tema");
+// localStorage.clear(); // Borra todo el almacenamiento local</code>
+                    </pre>
+                <ol>
+                    <li>Serialización con JSON: LocalStorage solo almacena cadenas de texto; se requiere JSON.stringify() y JSON.parse().</li>
+                    <li>Persistencia: Los datos almacenados en LocalStorage permanecen guardados incluso tras cerrar el navegador.</li>
+                    <li>Fallback seguro: Al recuperar datos con getItem(), comprueba siempre si el resultado es null antes de parsearlo.</li>
+                </ol>
+                </article>
+                <article id="js-checklist">
+                <h2>8. Checklist Rápido de Buenas Prácticas JS</h2>
+                <p>Reglas fundamentales para escribir código JavaScript moderno, seguro y mantenible.</p>
+                <ol>
+                    <li>Declaración de variables: Usar siempre const por defecto y let solo cuando exista reasignación (evitar var).</li>
+                    <li>Igualdad estricta: Utilizar siempre === y !== para evitar sorpresas por conversión de tipos implícita.</li>
+                    <li>Nombres descriptivos: Usar camelCase claro para variables y funciones (ej. obtenerUsuario, estaCargando).</li>
+                    <li>Modularidad y Responsabilidad Única: Crear funciones pequeñas que realicen una sola tarea específica.</li>
+                </ol>
+                </article>
+            </section>
+        </main>
         <footer id="main-footer" class="footer"></footer>
     </body>
 </html>

@@ -15,172 +15,182 @@
 
 <body>
     <header id="main-header" class="header"></header>
-    <main>
-        <h1>HTML</h1>
+    <nav id="cheatsheets-menu"class="cheatsheets-menu">
+        <a data-id="estructura" href="#html-estructura">Estructura</a>
+        <a data-id="maquetacion" href="#html-maquetacion">Semántica</a>
+        <a data-id="formato" href="#html-formato">Contenido</a>
+        <a data-id="elementos" href="#html-elementos">Multimedia</a>
+        <a data-id="formularios" href="#html-formularios">Formularios</a>
+        <a data-id="atributos" href="#html-atributos">Metadatos</a>
+        <a data-id="buenas-practicas" href="#html-buenas-practicas">Checklist</a>
+    </nav>
+    <main class="cheatsheets">
+        <h1 class="title">HTML</h1>
         <p>Guía rápida para escribir HTML moderno y semántico: estructura, meta, texto, enlaces, listas, multimedia,
             tablas, formularios, accesibilidad y buenas prácticas.</p>
         <section>
             <article>
-                <h2>1. Estructura Base (Plantilla HTML5)</h2>
+                <h2 id="html-estructura">1. Estructura Base (Plantilla HTML5)</h2>
                 <p>Todo documento HTML5 comienza con la declaración del tipo de documento y los metadatos esenciales en
-                    el &lt;head&gt;.</p>
-                <pre> <code> &lt;!doctype html&gt;
-&lt;html lang="es"&gt;
-    &lt;head&gt;
-        &lt;meta charset="utf-8" /&gt;
-        &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
-        &lt;title&gt;Título de la página&lt;/title&gt;
-        &lt;meta name="description" content="Descripción corta para SEO" /&gt;
-        &lt;link rel="icon" href="/favicon.ico" /&gt;
-        &lt;link rel="stylesheet" href="styles.css" /&gt;
-    &lt;/head&gt;
+                    el <strong>&lt;head&gt;</strong>.</p>
+                <pre> <code><strong>&lt;!doctype html&gt;</strong>
+<strong>&lt;html lang="es"&gt;</strong>
+    <strong>&lt;head&gt;</strong>
+        <strong>&lt;meta charset="utf-8" /&gt;</strong>
+        <strong>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</strong>
+        <strong>&lt;title&gt;</strong>Título de la página<strong>&lt;/title&gt;</strong>
+        <strong>&lt;meta name="description" content="Descripción corta para SEO" /&gt;</strong>
+        <strong>&lt;link rel="icon" href="/favicon.ico" /&gt;</strong>
+        <strong>&lt;link rel="stylesheet" href="styles.css" /&gt;</strong>
+    <strong>&lt;/head&gt;</strong>
 
-    &lt;body&gt; &lt;!-- Contenido visible de la página --&gt;
-        &lt;h1&gt;Hola mundo&lt;/h1&gt;
-        &lt;script&gt; src="app.js"&gt;&lt;/script&gt;
-    &lt;/body&gt;
-&lt;/html&gt; </code> </pre>
+    <strong>&lt;body&gt;</strong> <strong>&lt;!-- Contenido visible de la página --&gt;</strong>
+        <strong>&lt;h1&gt;</strong>Hola mundo<strong>&lt;/h1&gt;</strong>
+        <strong>&lt;script&gt;</strong> src="app.js"&gt;</strong><strong>&lt;/script&gt;</strong>
+    <strong>&lt;/body&gt;</strong>
+<strong>&lt;/html&gt;</strong> </code> </pre>
                 <ol>
-                    <li>&lt;!doctype html&gt;: Indica al navegador que se utiliza HTML5.</li>
-                    <li>&lt;html lang="es"&gt;: Define la raíz del documento y el idioma principal.</li>
-                    <li>&lt;head&gt;: Contiene metadatos no visibles, como la codificación de caracteres
+                    <li><strong>&lt;!doctype html&gt;</strong>: Indica al navegador que se utiliza HTML5.</li>
+                    <li><strong>&lt;html lang="es"&gt;</strong>: Define la raíz del documento y el idioma principal.</li>
+                    <li><strong>&lt;head&gt;</strong>: Contiene metadatos no visibles, como la codificación de caracteres
                         (\`charset="utf-8"\`), la vista adaptativa para móviles (\`viewport\`) y enlaces a archivos
                         externos.</li>
-                    <li>&lt;body&gt;: Agrupa todo el contenido visible de la web.</li>
+                    <li><strong>&lt;body&gt;</strong>: Agrupa todo el contenido visible de la web.</li>
                 </ol>
             </article>
             <article>
-                <h2>2. Maquetación y Etiquetas Semánticas</h2>
+                <h2 id="html-maquetacion">2. Maquetación y Etiquetas Semánticas</h2>
                 <p>Las etiquetas semánticas describen el significado de cada bloque de la página, lo que mejora la
                     accesibilidad y la optimización en motores de búsqueda (SEO).</p>
-                <pre> <code>&lt;header&gt;
-    &lt;nav&gt;
-        &lt;a&gt; href="/"&gt;Inicio&lt;/a&gt; &lt;a&gt; href="/blog"&gt;Blog&lt;/a&gt;
-        &lt;a&gt; href="/contacto"&gt;Contacto&lt;/a&gt;
-    &lt;/nav&gt;
-&lt;/header&gt;
-&lt;main&gt;
-    &lt;section&gt;
-        &lt;h2&gt;Sección temática&lt;/h2&gt;
-        &lt;p&gt;Contenido agrupado por un tema específico.&lt;/p&gt;
-    &lt;/section&gt;
-    &lt;article&gt;
-        &lt;h2&gt;Título del artículo&lt;/h2&gt;
-        &lt;p&gt;Contenido independiente y reutilizable (ej. post o noticia).&lt;/p&gt;
-    &lt;/article&gt;
-    &lt;aside&gt;
-        &lt;h3&gt;Información relacionada&lt;/h3&gt;
-        &lt;p&gt;Contenido secundario o barra lateral.&lt;/p&gt;
-    &lt;/aside&gt;
-&lt;/main&gt;
-&lt;footer&gt;
-    &lt;small&gt;&amp;copy; 2026 Mi Sitio Web&lt;/small&gt;
-&lt;/footer&gt;</code> </pre>
+                <pre> <code><strong>&lt;header&gt;</strong>
+    <strong>&lt;nav&gt;</strong>
+        <strong>&lt;a&gt;</strong> href="/"&gt;</strong>Inicio<strong>&lt;/a&gt;</strong> <strong>&lt;a&gt;</strong> href="/blog"&gt;</strong>Blog<strong>&lt;/a&gt;</strong>
+        <strong>&lt;a&gt;</strong> href="/contacto"&gt;</strong>Contacto<strong>&lt;/a&gt;</strong>
+    <strong>&lt;/nav&gt;</strong>
+<strong>&lt;/header&gt;</strong>
+<strong>&lt;main&gt;</strong>
+    <strong>&lt;section&gt;</strong>
+        <strong>&lt;h2&gt;</strong>Sección temática<strong>&lt;/h2&gt;</strong>
+        <strong>&lt;p&gt;</strong>Contenido agrupado por un tema específico.<strong>&lt;/p&gt;</strong>
+    <strong>&lt;/section&gt;</strong>
+    <strong>&lt;article&gt;</strong>
+        <strong>&lt;h2&gt;</strong>Título del artículo<strong>&lt;/h2&gt;</strong>
+        <strong>&lt;p&gt;</strong>Contenido independiente y reutilizable (ej. post o noticia).<strong>&lt;/p&gt;</strong>
+    <strong>&lt;/article&gt;</strong>
+    <strong>&lt;aside&gt;</strong>
+        <strong>&lt;h3&gt;</strong>Información relacionada<strong>&lt;/h3&gt;</strong>
+        <strong>&lt;p&gt;</strong>Contenido secundario o barra lateral.<strong>&lt;/p&gt;</strong>
+    <strong>&lt;/aside&gt;</strong>
+<strong>&lt;/main&gt;</strong>
+<strong>&lt;footer&gt;</strong>
+    <strong>&lt;small&gt;</strong>&amp;copy; 2026 Mi Sitio Web<strong>&lt;/small&gt;</strong>
+<strong>&lt;/footer&gt;</strong></code> </pre>
                 <ol>
-                    <li>&lt;header&gt; / &lt;footer&gt;: Representan la cabecera y el pie de página o de una sección.
+                    <li><strong>&lt;header&gt;</strong> / <strong>&lt;footer&gt;</strong>: Representan la cabecera y el pie de página o de una sección.
                     </li>
-                    <li>&lt;nav&gt;: Bloque destinado a la navegación principal.</li>
-                    <li>&lt;main&gt;: Contenido único y principal de la página (se recomienda usar solo uno por
+                    <li><strong>&lt;nav&gt;</strong>: Bloque destinado a la navegación principal.</li>
+                    <li><strong>&lt;main&gt;</strong>: Contenido único y principal de la página (se recomienda usar solo uno por
                         documento).</li>
-                    <li>&lt;section&gt;: Agrupación temática que requiere un encabezado.</li>
-                    <li>&lt;article&gt;: Pieza de contenido autónoma.</li>
-                    <li>&lt;aside&gt;: Contenido complementario o lateral.</li>
+                    <li><strong>&lt;section&gt;</strong>: Agrupación temática que requiere un encabezado.</li>
+                    <li><strong>&lt;article&gt;</strong>: Pieza de contenido autónoma.</li>
+                    <li><strong>&lt;aside&gt;</strong>: Contenido complementario o lateral.</li>
                 </ol>
             </article>
             <article>
-                <h2>3. Formato de Texto, Enlaces e Imágenes</h2>
+                <h2 id="html-formato">3. Formato de Texto, Enlaces e Imágenes</h2>
                 <p>Sintaxis para dar jerarquía al texto y vincular recursos o imágenes descriptivas.</p>
-                <pre> <code>&lt;h1&gt;Encabezado principal (1 por página)&lt;/h1&gt;
-&lt;h2&gt;Subtítulo de sección&lt;/h2&gt;
-&lt;p&gt; Párrafo con palabra de &lt;strong&gt;gran importancia&lt;/strong&gt; y otra con &lt;em&gt;énfasis&lt;/em&gt;. &lt;/p&gt;
-&lt;!-- Enlace externo seguro --&gt;
- &lt;a&gt; href="https://ejemplo.com" target="\_blank" rel="noopener noreferrer"&gt;Enlace
-    externo&lt;/a&gt;
-&lt;!-- Enlace interno --&gt;
- &lt;a&gt; href="/contacto"&gt;Contacto&lt;/a&gt;
-&lt;!-- Imagen con texto alternativo para accesibilidad y SEO --&gt;
- &lt;img src="img/logo.png" alt="Logo oficial de la marca" /&gt;</code> </pre>
+                <pre> <code><strong>&lt;h1&gt;</strong>Encabezado principal (1 por página)<strong>&lt;/h1&gt;</strong>
+<strong>&lt;h2&gt;</strong>Subtítulo de sección<strong>&lt;/h2&gt;</strong>
+<strong>&lt;p&gt;</strong> Párrafo con palabra de <strong>&lt;strong&gt;</strong>gran importancia<strong>&lt;/strong&gt;</strong> y otra con <strong>&lt;em&gt;</strong>énfasis<strong>&lt;/em&gt;</strong>. <strong>&lt;/p&gt;</strong>
+<strong>&lt;!-- Enlace externo seguro --&gt;</strong>
+ <strong>&lt;a&gt;</strong> href="https://ejemplo.com" target="\_blank" rel="noopener noreferrer"&gt;</strong>Enlace
+    externo<strong>&lt;/a&gt;</strong>
+<strong>&lt;!-- Enlace interno --&gt;</strong>
+ <strong>&lt;a&gt;</strong> href="/contacto"&gt;</strong>Contacto<strong>&lt;/a&gt;</strong>
+<strong>&lt;!-- Imagen con texto alternativo para accesibilidad y SEO --&gt;</strong>
+ <strong>&lt;img src="img/logo.png" alt="Logo oficial de la marca" /&gt;</strong></code> </pre>
                 <ol>
-                    <li>&lt;h1&gt; a &lt;h6&gt;: Organizan jerárquicamente los títulos (se recomienda un único
-                        &lt;h1&gt; por página).</li>
-                    <li>&lt;strong&gt; / &lt;em&gt;: &lt;strong&gt; aporta importancia semántica y &lt;em&gt; denota
+                    <li><strong>&lt;h1&gt;</strong> a <strong>&lt;h6&gt;</strong>: Organizan jerárquicamente los títulos (se recomienda un único
+                        <strong>&lt;h1&gt;</strong> por página).</li>
+                    <li><strong>&lt;strong&gt;</strong> / <strong>&lt;em&gt;</strong>: <strong>&lt;strong&gt;</strong> aporta importancia semántica y <strong>&lt;em&gt;</strong> denota
                         énfasis.</li>
                     <li>target="\_blank": Al abrir enlaces en pestañas nuevas, debe acompañarse del atributo
                         rel="noopener noreferrer" por seguridad.</li>
-                    <li>alt en &lt;img&gt;: Describe la función o contenido de la imagen para lectores de pantalla y
+                    <li>alt en <strong>&lt;img&gt;</strong>: Describe la función o contenido de la imagen para lectores de pantalla y
                         buscadores.</li>
                 </ol>
             </article>
             <article>
-                <h2>4. Listas y Elementos Multimedia</h2>
+                <h2 id="html-elementos">4. Listas y Elementos Multimedia</h2>
                 <p>Organización de información estructurada y reproductores nativos.</p>
-                <pre> <code>&lt;!-- Lista no ordenada --&gt;
-&lt;ul&gt;
-    &lt;li&gt;Elemento sin orden&lt;/li&gt;
-    &lt;li&gt;Otro elemento&lt;/li&gt;
-&lt;/ul&gt; &lt;!-- Lista ordenada --&gt;
-&lt;ol&gt;
-    &lt;li&gt;Paso 1&lt;/li&gt;
-    &lt;li&gt;Paso 2&lt;/li&gt;
-&lt;/ol&gt; &lt;!-- Imagen con pie de foto --&gt;
-&lt;figure&gt; &lt;img src="img/paisaje.jpg" alt="Atardecer en la playa" /&gt;
-    &lt;figcaption&gt;Vista del atardecer en la costa.&lt;/figcaption&gt;
-&lt;/figure&gt; 
-&lt;!-- Reproductores de audio y vídeo --&gt; 
- &lt;audio&gt; controls src="audio/pista.mp3"&gt;&lt;/audio&gt; 
- &lt;video&gt; controls width="480" src="video/demo.mp4"&gt;&lt;/video&gt; 
- &lt;!-- Vídeo incrustado (YouTube) --&gt; 
-  &lt;iframe&gt; width="560" height="315" src="https://www.youtube.com/embed/VIDEO\_ID" title="Reproductor de vídeo" allowfullscreen&gt;&lt;/iframe&gt;</code> </pre>
+                <pre> <code><strong>&lt;!-- Lista no ordenada --&gt;</strong>
+<strong>&lt;ul&gt;</strong>
+    <strong>&lt;li&gt;</strong>Elemento sin orden<strong>&lt;/li&gt;</strong>
+    <strong>&lt;li&gt;</strong>Otro elemento<strong>&lt;/li&gt;</strong>
+<strong>&lt;/ul&gt;</strong> <strong>&lt;!-- Lista ordenada --&gt;</strong>
+<strong>&lt;ol&gt;</strong>
+    <strong>&lt;li&gt;</strong>Paso 1<strong>&lt;/li&gt;</strong>
+    <strong>&lt;li&gt;</strong>Paso 2<strong>&lt;/li&gt;</strong>
+<strong>&lt;/ol&gt;</strong> <strong>&lt;!-- Imagen con pie de foto --&gt;</strong>
+<strong>&lt;figure&gt;</strong> <strong>&lt;img src="img/paisaje.jpg" alt="Atardecer en la playa" /&gt;</strong>
+    <strong>&lt;figcaption&gt;</strong>Vista del atardecer en la costa.<strong>&lt;/figcaption&gt;</strong>
+<strong>&lt;/figure&gt;</strong> 
+<strong>&lt;!-- Reproductores de audio y vídeo --&gt;</strong> 
+ <strong>&lt;audio&gt;</strong> controls src="audio/pista.mp3"&gt;</strong><strong>&lt;/audio&gt;</strong> 
+ <strong>&lt;video&gt;</strong> controls width="480" src="video/demo.mp4"&gt;</strong><strong>&lt;/video&gt;</strong> 
+ <strong>&lt;!-- Vídeo incrustado (YouTube) --&gt;</strong> 
+  <strong>&lt;iframe&gt;</strong> width="560" height="315" src="https://www.youtube.com/embed/VIDEO\_ID" 
+  title="Reproductor de vídeo" allowfullscreen&gt;</strong><strong>&lt;/iframe&gt;</strong></code> </pre>
                 <ol>
-                    <li>&lt;ul&gt; vs &lt;ol&gt;: Se utiliza &lt;ul&gt; para elementos genéricos y &lt;ol&gt; cuando el
+                    <li><strong>&lt;ul&gt;</strong> vs <strong>&lt;ol&gt;</strong>: Se utiliza <strong>&lt;ul&gt;</strong> para elementos genéricos y <strong>&lt;ol&gt;</strong> cuando el
                         orden o la secuencia importa.</li>
-                    <li>&lt;figure&gt; y &lt;figcaption&gt;: Permiten asociar una imagen con su pie explicativo.</li>
+                    <li><strong>&lt;figure&gt;</strong> y <strong>&lt;figcaption&gt;</strong>: Permiten asociar una imagen con su pie explicativo.</li>
                     <li>controls: Habilita los botones nativos de reproducción de audio y vídeo.</li>
                 </ol>
             </article>
             <article>
-                <h2>5. Formularios y Controles de Entrada</h2>
+                <h2 id="html-formularios">5. Formularios y Controles de Entrada</h2>
                 <p>Estructura de recolección de datos con validaciones nativas de HTML5.</p>
-                <pre> <code>&lt;form action="/procesar" method="POST"&gt;
-  &lt;!-- Campo de texto básico --&gt;
-  &lt;label&gt; for="username"&gt;Nombre de usuario&lt;/label&gt;
-  &lt;input
+                <pre> <code><strong>&lt;form action="/procesar" method="POST"&gt;</strong>
+  <strong>&lt;!-- Campo de texto básico --&gt;</strong>
+  <strong>&lt;label&gt;</strong> for="username"&gt;</strong>Nombre de usuario<strong>&lt;/label&gt;</strong>
+  <strong>&lt;input
     id="username"
     name="username"
     type="text"
     placeholder="Tu usuario"
     required
-  /&gt;
-  &lt;!-- Correo electrónico y contraseña --&gt;
-  &lt;label&gt; for="email"&gt;Correo electrónico&lt;/label&gt;
-  &lt;input id="email" name="email" type="email" required /&gt;
-  &lt;label&gt; for="pass"&gt;Contraseña&lt;/label&gt;
-  &lt;input id="pass" name="password" type="password" required /&gt;
-  &lt;!-- Casilla de verificación (Checkbox) --&gt;
-  &lt;label&gt;
-    &lt;input type="checkbox" name="terms" required /&gt; Acepto los términos
-  &lt;/label&gt;
-  &lt;!-- Botones de opción (Radio - mismo name para selección exclusiva) --&gt;
-  &lt;p&gt;Elige un plan:&lt;/p&gt;
-  &lt;label&gt;&lt;input type="radio" name="plan" value="basic" checked /&gt; Básico&lt;/label&gt;
-  &lt;label&gt;&lt;input type="radio" name="plan" value="pro" /&gt; Pro&lt;/label&gt;
-  &lt;!-- Desplegable (Select) --&gt;
-  &lt;label&gt; for="country"&gt;País&lt;/label&gt;
-  &lt;select id="country" name="country"&gt;
-    &lt;option&gt; value="es"&gt;España&lt;/option&gt;
-    &lt;option&gt; value="mx"&gt;México&lt;/option&gt;
-  &lt;/select&gt;
-  &lt;!-- Área de texto y subida de archivos --&gt;
-  &lt;label&gt; for="msg"&gt;Mensaje&lt;/label&gt;
-  &lt;textarea&gt; id="msg" name="msg" rows="4"&gt;&lt;/textarea&gt;
-  &lt;label&gt; for="doc"&gt;Adjuntar archivo&lt;/label&gt;
-  &lt;input id="doc" name="doc" type="file" accept=".pdf,.doc" /&gt;
-  &lt;!-- Botón de envío --&gt;
-  &lt;button&gt; type="submit"&gt;Enviar formulario&lt;/button&gt;
-&lt;/form&gt;
+  /&gt;</strong>
+  <strong>&lt;!-- Correo electrónico y contraseña --&gt;</strong>
+  <strong>&lt;label&gt;</strong> for="email"&gt;</strong>Correo electrónico<strong>&lt;/label&gt;</strong>
+  <strong>&lt;input id="email" name="email" type="email" required /&gt;</strong>
+  <strong>&lt;label&gt;</strong> for="pass"&gt;</strong>Contraseña<strong>&lt;/label&gt;</strong>
+  <strong>&lt;input id="pass" name="password" type="password" required /&gt;</strong>
+  <strong>&lt;!-- Casilla de verificación (Checkbox) --&gt;</strong>
+  <strong>&lt;label&gt;</strong>
+    <strong>&lt;input type="checkbox" name="terms" required /&gt;</strong> Acepto los términos
+  <strong>&lt;/label&gt;</strong>
+  <strong>&lt;!-- Botones de opción (Radio - mismo name para selección exclusiva) --&gt;</strong>
+  <strong>&lt;p&gt;</strong>Elige un plan:<strong>&lt;/p&gt;</strong>
+  <strong>&lt;label&gt;</strong><strong>&lt;input type="radio" name="plan" value="basic" checked /&gt;</strong> Básico<strong>&lt;/label&gt;</strong>
+  <strong>&lt;label&gt;</strong><strong>&lt;input type="radio" name="plan" value="pro" /&gt;</strong> Pro<strong>&lt;/label&gt;</strong>
+  <strong>&lt;!-- Desplegable (Select) --&gt;</strong>
+  <strong>&lt;label&gt;</strong> for="country"&gt;</strong>País<strong>&lt;/label&gt;</strong>
+  <strong>&lt;select id="country" name="country"&gt;</strong>
+    <strong>&lt;option&gt;</strong> value="es"&gt;</strong>España<strong>&lt;/option&gt;</strong>
+    <strong>&lt;option&gt;</strong> value="mx"&gt;</strong>México<strong>&lt;/option&gt;</strong>
+  <strong>&lt;/select&gt;</strong>
+  <strong>&lt;!-- Área de texto y subida de archivos --&gt;</strong>
+  <strong>&lt;label&gt;</strong> for="msg"&gt;</strong>Mensaje<strong>&lt;/label&gt;</strong>
+  <strong>&lt;textarea&gt;</strong> id="msg" name="msg" rows="4"&gt;</strong><strong>&lt;/textarea&gt;</strong>
+  <strong>&lt;label&gt;</strong> for="doc"&gt;</strong>Adjuntar archivo<strong>&lt;/label&gt;</strong>
+  <strong>&lt;input id="doc" name="doc" type="file" accept=".pdf,.doc" /&gt;</strong>
+  <strong>&lt;!-- Botón de envío --&gt;</strong>
+  <strong>&lt;button&gt;</strong> type="submit"&gt;</strong>Enviar formulario<strong>&lt;/button&gt;</strong>
+<strong>&lt;/form&gt;</strong>
 </code> </pre>
                 <ol>
-                    <li>&lt;label for="id\_campo"&gt;: Debe apuntar obligatoriamente al id del campo correspondiente
+                    <li><strong>&lt;label for="id\_campo"&gt;</strong>: Debe apuntar obligatoriamente al id del campo correspondiente
                         para garantizar la accesibilidad.</li>
                     <li>Atributo name: Es imprescindible para identificar la clave que viaja al servidor al procesar el
                         formulario.</li>
@@ -189,24 +199,24 @@
                 </ol>
             </article>
             <article>
-                <h2>6. Atributos Globales y Metadatos SEO / Redes</h2>
+                <h2 id="html-atributos">6. Atributos Globales y Metadatos SEO / Redes</h2>
                 <p>Atributos clave para vinculación con CSS, JavaScript y tarjetas de redes sociales.</p>
-                <pre> <code>&lt;!-- Atributos globales --&gt;
-&lt;section
+                <pre> <code><strong>&lt;!-- Atributos globales --&gt;</strong>
+<strong>&lt;section
   id="servicios"
   class="tarjeta destacado"
   data-categoria="web"
   aria-label="Sección de servicios"
-&gt;
-  &lt;h2&gt;Nuestros servicios&lt;/h2&gt;
-&lt;/section&gt;
-&lt;!-- Metadatos Open Graph para redes sociales (en el &lt;head&gt;) --&gt;
-&lt;meta property="og:title" content="Título para redes sociales" /&gt;
-&lt;meta
+&gt;</strong>
+  <strong>&lt;h2&gt;</strong>Nuestros servicios<strong>&lt;/h2&gt;</strong>
+<strong>&lt;/section&gt;</strong>
+<strong>&lt;!-- Metadatos Open Graph para redes sociales (en el <strong>&lt;head&gt;</strong>) --&gt;</strong>
+<strong>&lt;meta property="og:title" content="Título para redes sociales" /&gt;</strong>
+<strong>&lt;meta
   property="og:description"
   content="Descripción breve que aparecerá al compartir el enlace."
-/&gt;
-&lt;meta property="og:image" content="https://ejemplo.com/imagen.jpg" /&gt;</code> </pre>
+/&gt;</strong>
+<strong>&lt;meta property="og:image" content="https://ejemplo.com/imagen.jpg" /&gt;</strong></code> </pre>
                 <ol>
                     <li>id: Debe ser único por página; se utiliza para anclas, JavaScript y accesibilidad.</li>
                     <li>class: Nombre de clase reutilizable para aplicar reglas CSS.</li>
@@ -216,16 +226,16 @@
                 </ol>
             </article>
             <article>
-                <h2>7. Checklist Rápido de Buenas Prácticas</h2>
+                <h2 id="html-buenas-practicas">7. Checklist Rápido de Buenas Prácticas</h2>
                 <p>Recomendaciones fundamentales para asegurar la calidad, accesibilidad y compatibilidad de tu código
                     HTML.</p>
                 <ol>
-                    <li>Estructura limpia: Mantener &lt;!doctype html&gt;, lang, charset y viewport al inicio del
+                    <li>Estructura limpia: Mantener <strong>&lt;!doctype html&gt;</strong>, lang, charset y viewport al inicio del
                         archivo.</li>
-                    <li>Uso semántico: Priorizar etiquetas como &lt;main&gt;, &lt;article&gt; o &lt;section&gt; frente
-                        al uso indiscriminado de &lt;div&gt;.</li>
+                    <li>Uso semántico: Priorizar etiquetas como <strong>&lt;main&gt;</strong>, <strong>&lt;article&gt;</strong> o <strong>&lt;section&gt;</strong> frente
+                        al uso indiscriminado de <strong>&lt;div&gt;</strong>.</li>
                     <li>Accesibilidad: Asegurar que todas las imágenes incluyan alt y que los campos de formulario
-                        tengan su correspondiente &lt;label&gt; enlazado con for.</li>
+                        tengan su correspondiente <strong>&lt;label&gt;</strong> enlazado con for.</li>
                     <li>Sintaxis: Escribir siempre los nombres de etiquetas y atributos en minúsculas.</li>
                 </ol>
             </article>
