@@ -681,11 +681,11 @@ body.dark-mode .resource-card {
 .cheatsheets-menu a {
   position: relative;
   font-weight: 300;
-  transition: color 0.3s ease, border 0.2s ease;
+  transition: color 0.3s ease, border 0.1s ease;
   color: var(--font-color-dark);
 }
 
-.cheatsheets-menu a:hover::after {
+.cheatsheets-menu a:not(.active):hover::after {
     width: 100%;
 }
 
@@ -698,6 +698,10 @@ body.dark-mode .resource-card {
     height: 3px;
     background-color: var(--font-color-dark);
     transition: width 0.3s ease;
+}
+
+.cheatsheets-menu a.active::after {
+    transition: none;
 }
 
 .cheatsheets-menu a.active {
