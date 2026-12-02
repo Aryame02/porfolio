@@ -732,6 +732,31 @@ code {
   overflow-wrap: anywhere;
 }
 
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-size-s);
+  padding: var(--spacing-xxs);
+  justify-content: center;
+  align-items: center;
+}
+
+.weather-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.weather-info img {
+  height: 35px;
+  width: auto;
+}
+
+.weather-info span {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-bold);
+}
+
 @media (max-width: 768px) {
   .menu-hamburguesa {
     display: flex;
@@ -763,6 +788,11 @@ code {
     gap: 0;
     background-color: var(--color-surface);
     padding: 0;
+  }
+
+  .header-menu li:first-child {
+    cursor: default;
+    pointer-events: none;
   }
 
   .header-menu li {

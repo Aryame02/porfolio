@@ -4,6 +4,7 @@ import { menu } from './utils/menu.js';
 import { getSkills } from './utils/skillsList.js';
 import { cheatsheetCards, cheatsheetMenuClick } from './utils/cheatsheetsList.js';
 import { resourcesGenerator } from './utils/resourcesGenerator.js';
+import { getWeather } from './utils/weather.js';
 
 //Cargamos el header y el footer
 const mainHeader = document.querySelector("#main-header");
@@ -37,3 +38,6 @@ const resourcesNav = document.querySelector("#resources-nav");
 if (resourcesNav) {
     resourcesGenerator();
 }
+
+//Cargamos el widget del tiempo
+getWeather();

@@ -8,6 +8,7 @@ const header = `
     </a>
     <nav id="header-nav" class="header-nav" aria-label="Navegación principal">
         <ul class="header-menu">
+            <li id="weather-widget"></li>
             <li><a href="about.html">About</a></li>
             <li><a href="index.html#skills">Skills</a></li>
             <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
@@ -15,6 +16,7 @@ const header = `
             <li><a href="contacto.html">Contacto</a></li>
         </ul>
     </nav>
+
     <button id="boton-modo" class="boton-modo" aria-label="Botón para cambiar del modo claro al oscuro y viceversa">
         <img id="icono-sol" class="icono-theme" src="https://res.cloudinary.com/gzec1bvi/image/upload/v1795037912/Modo-Claro.png" alt="Icono de un sol que indica que estamos en el modo claro">
         <img id="icono-luna" class="icono-theme invisible" src="https://res.cloudinary.com/gzec1bvi/image/upload/v1795037946/Modo-Oscuro.png" alt="Icono de una luna que indica que estamos en el modo oscuro">

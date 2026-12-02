@@ -279,6 +279,12 @@ const resources = [
         note: "Pronósticos y datos meteorológicos históricos; acceso sin clave para uso no comercial."
       },
       {
+        title: "Nominatim (OpenStreetMap)",
+        url: "https://nominatim.openstreetmap.org/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "API de geocodificación directa e inversa; el servicio público limita a 1 petición por segundo y requiere identificar la aplicación y atribuir los datos."
+      },
+      {
         title: "Pokémon TCG API",
         url: "https://docs.pokemontcg.io/",
         icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
