@@ -46,14 +46,14 @@
 
     <strong>&lt;body&gt;</strong> <strong>&lt;!-- Contenido visible de la página --&gt;</strong>
         <strong>&lt;h1&gt;</strong>Hola mundo<strong>&lt;/h1&gt;</strong>
-        <strong>&lt;script&gt;</strong> src="app.js"&gt;</strong><strong>&lt;/script&gt;</strong>
+        <strong>&lt;script src="app.js"&gt;</strong><strong>&lt;/script&gt;</strong>
     <strong>&lt;/body&gt;</strong>
 <strong>&lt;/html&gt;</strong> </code> </pre>
                 <ol>
                     <li><strong>&lt;!doctype html&gt;</strong>: Indica al navegador que se utiliza HTML5.</li>
                     <li><strong>&lt;html lang="es"&gt;</strong>: Define la raíz del documento y el idioma principal.</li>
                     <li><strong>&lt;head&gt;</strong>: Contiene metadatos no visibles, como la codificación de caracteres
-                        (\`charset="utf-8"\`), la vista adaptativa para móviles (\`viewport\`) y enlaces a archivos
+                        (<code>charset="utf-8"</code>), la vista adaptativa para móviles (<code>viewport</code>) y enlaces a archivos
                         externos.</li>
                     <li><strong>&lt;body&gt;</strong>: Agrupa todo el contenido visible de la web.</li>
                 </ol>
@@ -64,8 +64,8 @@
                     accesibilidad y la optimización en motores de búsqueda (SEO).</p>
                 <pre> <code><strong>&lt;header&gt;</strong>
     <strong>&lt;nav&gt;</strong>
-        <strong>&lt;a&gt;</strong> href="/"&gt;</strong>Inicio<strong>&lt;/a&gt;</strong> <strong>&lt;a&gt;</strong> href="/blog"&gt;</strong>Blog<strong>&lt;/a&gt;</strong>
-        <strong>&lt;a&gt;</strong> href="/contacto"&gt;</strong>Contacto<strong>&lt;/a&gt;</strong>
+        <strong>&lt;a href="/"&gt;</strong>Inicio<strong>&lt;/a&gt;</strong> <strong>&lt;a href="/blog"&gt;</strong>Blog<strong>&lt;/a&gt;</strong>
+        <strong>&lt;a href="/contacto"&gt;</strong>Contacto<strong>&lt;/a&gt;</strong>
     <strong>&lt;/nav&gt;</strong>
 <strong>&lt;/header&gt;</strong>
 <strong>&lt;main&gt;</strong>
@@ -103,10 +103,10 @@
 <strong>&lt;h2&gt;</strong>Subtítulo de sección<strong>&lt;/h2&gt;</strong>
 <strong>&lt;p&gt;</strong> Párrafo con palabra de <strong>&lt;strong&gt;</strong>gran importancia<strong>&lt;/strong&gt;</strong> y otra con <strong>&lt;em&gt;</strong>énfasis<strong>&lt;/em&gt;</strong>. <strong>&lt;/p&gt;</strong>
 <strong>&lt;!-- Enlace externo seguro --&gt;</strong>
- <strong>&lt;a&gt;</strong> href="https://ejemplo.com" target="\_blank" rel="noopener noreferrer"&gt;</strong>Enlace
+ <strong>&lt;a href="https://ejemplo.com" target="_blank" rel="noopener noreferrer"&gt;</strong>Enlace
     externo<strong>&lt;/a&gt;</strong>
 <strong>&lt;!-- Enlace interno --&gt;</strong>
- <strong>&lt;a&gt;</strong> href="/contacto"&gt;</strong>Contacto<strong>&lt;/a&gt;</strong>
+ <strong>&lt;a href="/contacto"&gt;</strong>Contacto<strong>&lt;/a&gt;</strong>
 <strong>&lt;!-- Imagen con texto alternativo para accesibilidad y SEO --&gt;</strong>
  <strong>&lt;img src="img/logo.png" alt="Logo oficial de la marca" /&gt;</strong></code> </pre>
                 <ol>
@@ -114,7 +114,7 @@
                         <strong>&lt;h1&gt;</strong> por página).</li>
                     <li><strong>&lt;strong&gt;</strong> / <strong>&lt;em&gt;</strong>: <strong>&lt;strong&gt;</strong> aporta importancia semántica y <strong>&lt;em&gt;</strong> denota
                         énfasis.</li>
-                    <li>target="\_blank": Al abrir enlaces en pestañas nuevas, debe acompañarse del atributo
+                    <li>target="_blank": Al abrir enlaces en pestañas nuevas, debe acompañarse del atributo
                         rel="noopener noreferrer" por seguridad.</li>
                     <li>alt en <strong>&lt;img&gt;</strong>: Describe la función o contenido de la imagen para lectores de pantalla y
                         buscadores.</li>
@@ -136,11 +136,11 @@
     <strong>&lt;figcaption&gt;</strong>Vista del atardecer en la costa.<strong>&lt;/figcaption&gt;</strong>
 <strong>&lt;/figure&gt;</strong> 
 <strong>&lt;!-- Reproductores de audio y vídeo --&gt;</strong> 
- <strong>&lt;audio&gt;</strong> controls src="audio/pista.mp3"&gt;</strong><strong>&lt;/audio&gt;</strong> 
- <strong>&lt;video&gt;</strong> controls width="480" src="video/demo.mp4"&gt;</strong><strong>&lt;/video&gt;</strong> 
+  <strong>&lt;audio controls src="audio/pista.mp3"&gt;</strong>Tu navegador no admite audio HTML5.<strong>&lt;/audio&gt;</strong>
+  <strong>&lt;video controls width="480" src="video/demo.mp4"&gt;</strong>Tu navegador no admite vídeo HTML5.<strong>&lt;/video&gt;</strong>
  <strong>&lt;!-- Vídeo incrustado (YouTube) --&gt;</strong> 
-  <strong>&lt;iframe&gt;</strong> width="560" height="315" src="https://www.youtube.com/embed/VIDEO\_ID" 
-  title="Reproductor de vídeo" allowfullscreen&gt;</strong><strong>&lt;/iframe&gt;</strong></code> </pre>
+   <strong>&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID"
+   title="Reproductor de vídeo" allowfullscreen&gt;</strong><strong>&lt;/iframe&gt;</strong></code> </pre>
                 <ol>
                     <li><strong>&lt;ul&gt;</strong> vs <strong>&lt;ol&gt;</strong>: Se utiliza <strong>&lt;ul&gt;</strong> para elementos genéricos y <strong>&lt;ol&gt;</strong> cuando el
                         orden o la secuencia importa.</li>
@@ -153,7 +153,7 @@
                 <p>Estructura de recolección de datos con validaciones nativas de HTML5.</p>
                 <pre> <code><strong>&lt;form action="/procesar" method="POST"&gt;</strong>
   <strong>&lt;!-- Campo de texto básico --&gt;</strong>
-  <strong>&lt;label&gt;</strong> for="username"&gt;</strong>Nombre de usuario<strong>&lt;/label&gt;</strong>
+  <strong>&lt;label for="username"&gt;</strong>Nombre de usuario<strong>&lt;/label&gt;</strong>
   <strong>&lt;input
     id="username"
     name="username"
@@ -162,9 +162,9 @@
     required
   /&gt;</strong>
   <strong>&lt;!-- Correo electrónico y contraseña --&gt;</strong>
-  <strong>&lt;label&gt;</strong> for="email"&gt;</strong>Correo electrónico<strong>&lt;/label&gt;</strong>
+  <strong>&lt;label for="email"&gt;</strong>Correo electrónico<strong>&lt;/label&gt;</strong>
   <strong>&lt;input id="email" name="email" type="email" required /&gt;</strong>
-  <strong>&lt;label&gt;</strong> for="pass"&gt;</strong>Contraseña<strong>&lt;/label&gt;</strong>
+  <strong>&lt;label for="pass"&gt;</strong>Contraseña<strong>&lt;/label&gt;</strong>
   <strong>&lt;input id="pass" name="password" type="password" required /&gt;</strong>
   <strong>&lt;!-- Casilla de verificación (Checkbox) --&gt;</strong>
   <strong>&lt;label&gt;</strong>
@@ -175,23 +175,24 @@
   <strong>&lt;label&gt;</strong><strong>&lt;input type="radio" name="plan" value="basic" checked /&gt;</strong> Básico<strong>&lt;/label&gt;</strong>
   <strong>&lt;label&gt;</strong><strong>&lt;input type="radio" name="plan" value="pro" /&gt;</strong> Pro<strong>&lt;/label&gt;</strong>
   <strong>&lt;!-- Desplegable (Select) --&gt;</strong>
-  <strong>&lt;label&gt;</strong> for="country"&gt;</strong>País<strong>&lt;/label&gt;</strong>
+  <strong>&lt;label for="country"&gt;</strong>País<strong>&lt;/label&gt;</strong>
   <strong>&lt;select id="country" name="country"&gt;</strong>
-    <strong>&lt;option&gt;</strong> value="es"&gt;</strong>España<strong>&lt;/option&gt;</strong>
-    <strong>&lt;option&gt;</strong> value="mx"&gt;</strong>México<strong>&lt;/option&gt;</strong>
+    <strong>&lt;option value="es"&gt;</strong>España<strong>&lt;/option&gt;</strong>
+    <strong>&lt;option value="mx"&gt;</strong>México<strong>&lt;/option&gt;</strong>
   <strong>&lt;/select&gt;</strong>
   <strong>&lt;!-- Área de texto y subida de archivos --&gt;</strong>
-  <strong>&lt;label&gt;</strong> for="msg"&gt;</strong>Mensaje<strong>&lt;/label&gt;</strong>
-  <strong>&lt;textarea&gt;</strong> id="msg" name="msg" rows="4"&gt;</strong><strong>&lt;/textarea&gt;</strong>
-  <strong>&lt;label&gt;</strong> for="doc"&gt;</strong>Adjuntar archivo<strong>&lt;/label&gt;</strong>
+  <strong>&lt;label for="msg"&gt;</strong>Mensaje<strong>&lt;/label&gt;</strong>
+  <strong>&lt;textarea id="msg" name="msg" rows="4"&gt;</strong><strong>&lt;/textarea&gt;</strong>
+  <strong>&lt;label for="doc"&gt;</strong>Adjuntar archivo<strong>&lt;/label&gt;</strong>
   <strong>&lt;input id="doc" name="doc" type="file" accept=".pdf,.doc" /&gt;</strong>
   <strong>&lt;!-- Botón de envío --&gt;</strong>
-  <strong>&lt;button&gt;</strong> type="submit"&gt;</strong>Enviar formulario<strong>&lt;/button&gt;</strong>
+  <strong>&lt;button type="submit"&gt;</strong>Enviar formulario<strong>&lt;/button&gt;</strong>
 <strong>&lt;/form&gt;</strong>
 </code> </pre>
                 <ol>
-                    <li><strong>&lt;label for="id\_campo"&gt;</strong>: Debe apuntar obligatoriamente al id del campo correspondiente
-                        para garantizar la accesibilidad.</li>
+                    <li><strong>&lt;label for="id_campo"&gt;</strong>: En una asociación explícita, el valor de <code>for</code> debe coincidir
+                        con el <code>id</code> del control. También se puede asociar el control envolviéndolo dentro de la etiqueta
+                        <code>&lt;label&gt;</code>.</li>
                     <li>Atributo name: Es imprescindible para identificar la clave que viaja al servidor al procesar el
                         formulario.</li>
                     <li>Atributos de validación: Atributos como required, min, max, minlength y pattern realizan
@@ -206,9 +207,9 @@
   id="servicios"
   class="tarjeta destacado"
   data-categoria="web"
-  aria-label="Sección de servicios"
+  aria-labelledby="servicios-titulo"
 &gt;</strong>
-  <strong>&lt;h2&gt;</strong>Nuestros servicios<strong>&lt;/h2&gt;</strong>
+  <strong>&lt;h2 id="servicios-titulo"&gt;</strong>Nuestros servicios<strong>&lt;/h2&gt;</strong>
 <strong>&lt;/section&gt;</strong>
 <strong>&lt;!-- Metadatos Open Graph para redes sociales (en el <strong>&lt;head&gt;</strong>) --&gt;</strong>
 <strong>&lt;meta property="og:title" content="Título para redes sociales" /&gt;</strong>
@@ -221,8 +222,8 @@
                     <li>id: Debe ser único por página; se utiliza para anclas, JavaScript y accesibilidad.</li>
                     <li>class: Nombre de clase reutilizable para aplicar reglas CSS.</li>
                     <li>data-\*: Permite guardar datos personalizados para consumirlos desde JavaScript.</li>
-                    <li>aria-label: Ofrece contexto adicional a los lectores de pantalla cuando el texto no es
-                        explicativo por sí solo.</li>
+                    <li><code>aria-label</code>: Proporciona un nombre accesible cuando un control o landmark no tiene un nombre visible.
+                        Si ya existe un encabezado o texto visible, es preferible asociarlo con <code>aria-labelledby</code>.</li>
                 </ol>
             </article>
             <article>
@@ -234,8 +235,8 @@
                         archivo.</li>
                     <li>Uso semántico: Priorizar etiquetas como <strong>&lt;main&gt;</strong>, <strong>&lt;article&gt;</strong> o <strong>&lt;section&gt;</strong> frente
                         al uso indiscriminado de <strong>&lt;div&gt;</strong>.</li>
-                    <li>Accesibilidad: Asegurar que todas las imágenes incluyan alt y que los campos de formulario
-                        tengan su correspondiente <strong>&lt;label&gt;</strong> enlazado con for.</li>
+                    <li>Accesibilidad: Proporcionar un atributo <code>alt</code> adecuado en cada imagen (vacío si es decorativa) y
+                        asociar cada campo de formulario con su <strong>&lt;label&gt;</strong>.</li>
                     <li>Sintaxis: Escribir siempre los nombres de etiquetas y atributos en minúsculas.</li>
                 </ol>
             </article>

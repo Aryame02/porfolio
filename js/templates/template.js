@@ -34,8 +34,8 @@ const header = `
 
 const footer = `
       <ul>
-        <li><a href="https://github.com/Aryame02" target="_blank">GitHub</a></li>
-        <li><a href="https://es.linkedin.com/" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Aryame02" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://es.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contacto.html">Contacto</a></li>

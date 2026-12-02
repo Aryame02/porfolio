@@ -1,34 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
-:root {
-  --color-primary: #2c3e50;
-  --color-secondary: #3498db;
-  --color-accent: #e74c3c;
-  --color-white: white;
-  --color-light-grey: #ecf0f1;
-  --color-polaroid-background: white;
-  --color-polaroid-text: #2c3e50;
-  --font-color-white: white;
-  --font-color-dark: #2c3e50;
-  --font-size-xs: 0.5rem;
-  --font-size-s: 0.75rem;
-  --font-size-m: 1rem;
-  --font-size-l: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-xxl: 1.75rem;
-  --font-size-xxxl: 2rem;
-  --spacing-xxs: 0.25rem;
-  --spacing-xs: 0.5rem;
-  --spacing-s: 0.75rem;
-  --spacing-m: 1rem;
-  --spacing-l: 1.25rem;
-  --spacing-xl: 1.5rem;
-  --spacing-xxl: 1.75rem;
-  --spacing-xxxl: 2rem;
-  --header-height: 50px;
-  --cheatsheet-header-height: 50px;
-  --border-radius: 8px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url(vars.css);
 
 @keyframes heartbeat {
   0% {transform: scale(1);}
@@ -36,15 +7,6 @@
   30% {transform: scale(1);}
   40% {transform: scale(1.25);}
   50% {transform: scale(1);}
-}
-
-@keyframes girar {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 html {
@@ -74,9 +36,18 @@ strong {
 }
 
 body.dark-mode {
-  --color-white: #1B2B4D;
-  --color-light-grey: #1f283b;
-  --font-color-dark: white;
+  --color-background: var(--color-background-dark);
+  --color-surface: var(--color-surface-dark);
+  --color-main-text: var(--color-main-text-dark);
+  --color-blue: var(--color-blue-dark);
+  --color-blue-contrast: var(--color-blue-contrast-dark);
+  --color-accent: var(--color-accent-dark);
+  --color-focus: var(--color-focus-dark);
+}
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 body {
@@ -85,7 +56,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: var(--color-light-grey);
+  background-color: var(--color-background);
   transition: all 0.3s ease;
 }
 
@@ -96,9 +67,9 @@ body {
   left: 0;
   width: 100%;
   height: var(--header-height);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
   z-index: 1000;
   justify-content: space-between;
   padding-right: var(--spacing-s);
@@ -134,7 +105,7 @@ body {
 }
 
 .header-menu a:hover {
-  color: var(--color-secondary);
+  color: var(--color-blue);
 }
 
 .header-menu a::after {
@@ -144,7 +115,7 @@ body {
   left: 0;
   width: 0;
   height: 3px;
-  background-color: var(--color-secondary);
+  background-color: var(--color-blue);
   transition: width 0.3s ease;
 }
 
@@ -163,7 +134,7 @@ body {
 }
 
 .menu-hamburguesa span {
-  background-color: var(--color-primary);
+  background-color: var(--color-background);
   height: 3px;
   width: 30px;
 }
@@ -179,7 +150,7 @@ main {
 .index-about article {
   display: flex;
   flex-direction: column;
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
 }
 
 .foto-personal {
@@ -196,7 +167,7 @@ main {
 
 .index-about h2 {
   font-size: var(--font-size-l);
-  color: var(--color-secondary);
+  color: var(--color-blue);
   font-weight: 500;
 }
 
@@ -209,23 +180,23 @@ main {
   font-size: var(--font-size-xxl);
   font-weight: bold;
   padding: var(--spacing-xs) 0;
-  border-bottom: 3px solid var(--color-secondary);
+  border-bottom: 3px solid var(--color-blue);
   width: fit-content;
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
 }
 
 .formulario {
   padding: var(--spacing-xxxl);
   margin: var(--spacing-xxxl) auto;
   box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.1);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   border-radius: var(--border-radius);
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
 }
 
 .formulario legend {
   font-size: var(--font-size-l);
-  border-bottom: 3px solid var(--color-secondary);
+  border-bottom: 3px solid var(--color-blue);
   margin-bottom: var(--spacing-m);
   font-weight: 600;
 }
@@ -259,23 +230,25 @@ main {
 }
 
 .formulario-botones button {
-  border: none;
-  background-color: var(--color-secondary);
-  color: var(--font-color-white);
+  background-color: var(--color-blue);
+  color: var(--color-blue-contrast);
   padding: var(--spacing-s) var(--spacing-xxl);
   font-weight: bold;
+  border: 2px solid var(--color-blue);
   border-radius: var(--border-radius);
   cursor: pointer;
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
 .formulario-botones button:hover {
-  transform: translateY(-3px);
-  background-color: var(--color-primary);
+  background-color: var(--color-background);
+  color: var(--color-blue);
+  border: 2px solid var(--color-blue);
+  transform: translateY(-5px);
 }
 
 .about {
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
 }
 
 .about h3 {
@@ -306,7 +279,8 @@ main {
 .sobre-mi article .polaroid {
   display: flex;
   flex-direction: column;
-  width: 350px;
+  max-width: 350px;
+  width: 100%;
   height: auto;
   padding: var(--spacing-xxxl);
   box-shadow: 3px 3px 3px 3px rgba(0, 0, 0, 0.1);
@@ -323,8 +297,8 @@ body.dark-mode .sobre-mi article .polaroid{
   display: flex;
   justify-content: center;
   align-items: center;
-  border-top: 3px solid var(--color-primary);
-  border-bottom: 3px solid var(--color-primary);
+  border-top: 3px solid var(--color-background);
+  border-bottom: 3px solid var(--color-background);
   margin: var(--spacing-xl) 0;
   padding: var(--spacing-m) 0;
   transform: rotate(-3deg);
@@ -358,13 +332,13 @@ body.dark-mode .sobre-mi article .polaroid{
 }
 
 .link-redes a {
-  background-color: var(--color-secondary);
+  background-color: var(--color-blue);
   padding: var(--spacing-s) var(--spacing-xl);
-  color: var(--font-color-white);
+  color: var(--color-blue-contrast);
   font-weight: bold;
   font-size: var(--font-size-s);
   border-radius: var(--border-radius);
-  border: 2px solid var(--color-secondary);
+  border: 2px solid var(--color-blue);
   transition: all 0.3s ease;
   min-height: 46px;
   min-width: 100px;
@@ -372,15 +346,15 @@ body.dark-mode .sobre-mi article .polaroid{
 }
 
 .link-redes a:hover {
-  background-color: var(--color-white);
-  color: var(--color-secondary);
-  border: 2px solid var(--color-secondary);
+  background-color: var(--color-background);
+  color: var(--color-blue);
+  border: 2px solid var(--color-blue);
   transform: translateY(-5px);
 }
 
 .experiencia article,
 .educacion article {
-  border-left: 5px solid var(--color-secondary);
+  border-left: 5px solid var(--color-blue);
   padding: var(--spacing-l);
   border-radius: var(--border-radius);
   margin: var(--spacing-xl) 0;
@@ -400,7 +374,7 @@ body.dark-mode .sobre-mi article .polaroid{
 }
 
 .texto-destacado {
-  color: var(--color-secondary);
+  color: var(--color-blue);
 }
 
 .valores {
@@ -423,8 +397,8 @@ body.dark-mode .sobre-mi article .polaroid{
 }
 
 .valores article {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-light-grey);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-surface);
   padding: var(--spacing-l);
   border-radius: var(--border-radius);
 }
@@ -453,7 +427,7 @@ body.dark-mode .sobre-mi article .polaroid{
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
 }
 
 .skill-card {
@@ -465,7 +439,7 @@ body.dark-mode .sobre-mi article .polaroid{
   gap: var(--spacing-m);
   flex-wrap: wrap;
   min-width: 220px;
-  border-left: 3px solid var(--color-secondary);
+  border-left: 3px solid var(--color-blue);
   border-radius: var(--border-radius);
   align-items: flex-start;
 }
@@ -481,7 +455,7 @@ body.dark-mode .sobre-mi article .polaroid{
 }
 
 .skill-card h3 {
-  color: var(--color-secondary);
+  color: var(--color-blue);
   font-size: var(--font-size-s);
   font-weight: bold;
 }
@@ -496,15 +470,15 @@ body.dark-mode .sobre-mi article .polaroid{
   font-size: var(--font-size-s);
   font-weight: bold;
   padding: var(--spacing-xxs) var(--spacing-s);
-  background-color: var(--color-secondary);
+  background-color: var(--color-blue);
   border-radius: var(--border-radius);
-  color: var(--font-color-white);
+  color: var(--color-blue-contrast);
 }
 
 .footer {
   padding: var(--spacing-xxxl);
   background-color: var(--color-primary);
-  color: var(--font-color-white);
+  color: var(--color-primary-text);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -522,19 +496,35 @@ footer ul {
   padding: 0 var(--spacing-xxxl);
 }
 
+.footer a {
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.footer a:hover {
+  background-color: var(--color-blue);
+  color: var(--color-blue-contrast);
+}
+
 .corazon-latiendo {
   display: inline-block; /* Obligatorio: transform no funciona en elementos inline puros */
-  color: red;
+  color: var(--color-accent);
   animation: heartbeat 2s ease infinite;
   padding: var(--spacing-xs);
 }
 
 #cheatsheetlist {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xl);
-    justify-content: space-between;
-    margin: var(--spacing-l) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xl);
+  justify-content: space-between;
+  margin: var(--spacing-l) 0;
+}
+
+#cheatsheetlist p {
+  font-size: var(--font-size-s);
+  padding-top: var(--spacing-m);
 }
 
 #cheatsheetlist a {
@@ -544,19 +534,19 @@ footer ul {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: var(--color-light-grey);
-  color: var(--font-color-dark);
+  background-color: var(--color-surface);
+  color: var(--color-main-text);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
 #cheatsheetlist a:hover {
   transform: translateY(-5px);
   box-shadow: 1px 5px 5px 5px rgba(0, 0, 0, 0.3);
-  background-color: color-mix(in srgb, var(--color-light-grey), black 5%);
+  background-color: color-mix(in srgb, var(--color-surface), black 5%);
 }
 
 .dark-mode #cheatsheetlist a:hover {
-  background-color: color-mix(in srgb, var(--color-light-grey), white 5%);
+  background-color: color-mix(in srgb, var(--color-surface), white 5%);
 }
 
 #cheatsheetlist a img {
@@ -566,7 +556,7 @@ footer ul {
 }
 
 .resources-section p {
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
   font-size: var(--font-size-m);
   padding: var(--spacing-m) 0;
 }
@@ -584,18 +574,18 @@ footer ul {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
   font-size: var(--font-size-s);
   transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 .categories-button:hover {
-  color: var(--color-secondary);
+  color: var(--color-blue);
 }
 
 .categories-button.active {
-  background-color: var(--color-secondary);
-  color: var(--font-color-white);
+  background-color: var(--color-blue);
+  color: var(--color-blue-contrast);
 }
 
 .resources-container {
@@ -616,16 +606,16 @@ footer ul {
   margin: var(--spacing-l);
   gap: var(--spacing-l);
   min-width: 220px;
-  border-left: 3px solid var(--color-secondary);
+  border-left: 3px solid var(--color-blue);
   border-radius: var(--border-radius);
   align-items: center;
   box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
-  background-color: color-mix(in srgb, var(--color-light-grey), black 5%);
+  background-color: color-mix(in srgb, var(--color-surface), black 5%);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-left 0.3s ease;
 }
 
 body.dark-mode .resource-card {
-  background-color: color-mix(in srgb, var(--color-light-grey), white 5%);
+  background-color: color-mix(in srgb, var(--color-surface), white 5%);
 }
 
 .resource-card:hover {
@@ -637,7 +627,7 @@ body.dark-mode .resource-card {
 .resource-card h2,
 .resource-card-text p {
   font-size: var(--font-size-s);
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
   padding: 0;
 }
 
@@ -646,7 +636,7 @@ body.dark-mode .resource-card {
   flex-direction: column;
   gap: var(--spacing-s);
   font-size: var(--font-size-s);
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
   padding: 0;
 }
 
@@ -656,7 +646,7 @@ body.dark-mode .resource-card {
 }
 
 .cheatsheets {
-  color: var(--font-color-dark);
+  color: var(--color-main-text);
   margin-top: var(--header-height);
 }
 
@@ -668,21 +658,21 @@ body.dark-mode .resource-card {
   align-items: center;
   justify-content: space-around;
   width: 100%;
-  background-color: var(--color-light-grey);
+  background-color: var(--color-surface);
   box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.4);
   flex-wrap: wrap;
   gap: var(--spacing-m);
 }
 
 .dark-mode .cheatsheets-menu {
-  background-color: var(--color-secondary);
+  background-color: var(--color-blue);
 }
 
 .cheatsheets-menu a {
   position: relative;
   font-weight: 300;
   transition: color 0.3s ease, border 0.1s ease;
-  color: var(--font-color-dark);
+  color: var(--color-blue-contrast);
 }
 
 .cheatsheets-menu a:not(.active):hover::after {
@@ -696,7 +686,7 @@ body.dark-mode .resource-card {
     left: 0;
     width: 0;
     height: 3px;
-    background-color: var(--font-color-dark);
+    background-color: var(--color-blue-contrast);
     transition: width 0.3s ease;
 }
 
@@ -705,8 +695,8 @@ body.dark-mode .resource-card {
 }
 
 .cheatsheets-menu a.active {
-  border-top: 3px solid var(--font-color-dark);
-  border-bottom: 3px solid var(--font-color-dark);
+  border-top: 3px solid var(--color-blue-contrast);
+  border-bottom: 3px solid var(--color-blue-contrast);
 }
 
 .cheatsheets p {
@@ -717,14 +707,14 @@ body.dark-mode .resource-card {
   padding: var(--spacing-xxxl) 0 var(--spacing-xs) 0;
   font-size: var(--font-size-l);
   font-weight: bold;
-  color: var(--color-secondary);
+  color: var(--color-blue);
 }
 
 pre {
-  color: white;
-  background-color: black;
+  color: var(--color-code-text);
+  background-color: var(--color-code-background);
   padding: var(--spacing-m);
-  border-left: 3px solid var(--color-secondary);
+  border-left: 3px solid var(--color-blue);
   margin: var(--spacing-m);
 }
 
@@ -747,7 +737,7 @@ code {
   }
 
   .menu-hamburguesa span {
-    background-color: var(--font-color-dark);
+    background-color: var(--color-main-text);
   }
 
   .header-nav.active {
@@ -770,20 +760,20 @@ code {
     flex-direction: column;
     width: fit-content;
     gap: 0;
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
     padding: 0;
   }
 
   .header-menu li {
     width: 100%;
     text-align: center;
-    border-bottom: 2px solid var(--color-light-grey);
+    border-bottom: 2px solid var(--color-background);
     cursor: pointer;
     transition: background-color 0.3s ease;
   }
 
   .header-menu li:first-child {
-    border-top: 2px solid var(--color-light-grey);
+    border-top: 2px solid var(--color-background);
   }
 
   .header-menu li:last-child {
@@ -791,7 +781,8 @@ code {
   }
 
   .header-menu li:hover {
-    background-color: var(--color-secondary);
+    background-color: var(--color-blue);
+    color: var(--color-blue-contrast);
   }
 
   .header-menu a {    
@@ -827,3 +818,15 @@ code {
   }
 }
 
+/* Para los que tienen configurado el reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  html:has(.cheatsheets) {
+    scroll-behavior: auto;
+  }
+}
