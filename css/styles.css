@@ -24,7 +24,7 @@ small {
 }
 
 strong {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
 }
 
 .invisible {
@@ -48,6 +48,11 @@ body.dark-mode {
 :where(a, button, input, textarea):focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.footer:where(a, button, input, textarea):focus-visible,
+.footer a:focus.visible {
+  outline: 3px solid var(--color-focus-dark);
 }
 
 body {
@@ -99,7 +104,7 @@ body {
 
 .header-menu a {
   position: relative;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   padding-bottom: var(--spacing-xs);
   transition: color 0.3s ease;
 }
@@ -161,14 +166,14 @@ main {
 .index-about h1,
 .informacion h2 {
   font-size: var(--font-size-xxl);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   padding: var(--spacing-s) 0;
 }
 
 .index-about h2 {
   font-size: var(--font-size-l);
   color: var(--color-blue);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .index-about p {
@@ -178,7 +183,7 @@ main {
 
 .title {
   font-size: var(--font-size-xxl);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   padding: var(--spacing-xs) 0;
   border-bottom: 3px solid var(--color-blue);
   width: fit-content;
@@ -198,7 +203,7 @@ main {
   font-size: var(--font-size-l);
   border-bottom: 3px solid var(--color-blue);
   margin-bottom: var(--spacing-m);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .formulario fieldset,
@@ -233,7 +238,7 @@ main {
   background-color: var(--color-blue);
   color: var(--color-blue-contrast);
   padding: var(--spacing-s) var(--spacing-xxl);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   border: 2px solid var(--color-blue);
   border-radius: var(--border-radius);
   cursor: pointer;
@@ -252,7 +257,7 @@ main {
 }
 
 .about h3 {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-l);
 }
 
@@ -335,7 +340,7 @@ body.dark-mode .sobre-mi article .polaroid{
   background-color: var(--color-blue);
   padding: var(--spacing-s) var(--spacing-xl);
   color: var(--color-blue-contrast);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-s);
   border-radius: var(--border-radius);
   border: 2px solid var(--color-blue);
@@ -450,14 +455,14 @@ body.dark-mode .sobre-mi article .polaroid{
 }
 
 .skill-card h2 {
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-l);
 }
 
 .skill-card h3 {
   color: var(--color-blue);
   font-size: var(--font-size-s);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
 }
 
 .skill-card ul {
@@ -468,7 +473,7 @@ body.dark-mode .sobre-mi article .polaroid{
 
 .skill-card li {
   font-size: var(--font-size-s);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   padding: var(--spacing-xxs) var(--spacing-s);
   background-color: var(--color-blue);
   border-radius: var(--border-radius);
@@ -509,7 +514,7 @@ footer ul {
 
 .corazon-latiendo {
   display: inline-block; /* Obligatorio: transform no funciona en elementos inline puros */
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   animation: heartbeat 2s ease infinite;
   padding: var(--spacing-xs);
 }
@@ -664,15 +669,11 @@ body.dark-mode .resource-card {
   gap: var(--spacing-m);
 }
 
-.dark-mode .cheatsheets-menu {
-  background-color: var(--color-blue);
-}
-
 .cheatsheets-menu a {
   position: relative;
-  font-weight: 300;
+  font-weight: var(--font-weight-light);
   transition: color 0.3s ease, border 0.1s ease;
-  color: var(--color-blue-contrast);
+  color: var(--color-main-text);
 }
 
 .cheatsheets-menu a:not(.active):hover::after {
@@ -686,7 +687,7 @@ body.dark-mode .resource-card {
     left: 0;
     width: 0;
     height: 3px;
-    background-color: var(--color-blue-contrast);
+    background-color: var(--color-blue);
     transition: width 0.3s ease;
 }
 
@@ -695,8 +696,8 @@ body.dark-mode .resource-card {
 }
 
 .cheatsheets-menu a.active {
-  border-top: 3px solid var(--color-blue-contrast);
-  border-bottom: 3px solid var(--color-blue-contrast);
+  border-top: 3px solid var(--color-blue);
+  border-bottom: 3px solid var(--color-blue);
 }
 
 .cheatsheets p {
@@ -706,7 +707,7 @@ body.dark-mode .resource-card {
 .cheatsheets h2 {
   padding: var(--spacing-xxxl) 0 var(--spacing-xs) 0;
   font-size: var(--font-size-l);
-  font-weight: bold;
+  font-weight: var(--font-weight-bold);
   color: var(--color-blue);
 }
 

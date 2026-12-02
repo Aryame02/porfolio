@@ -19,19 +19,19 @@
     </head>
     <body>
         <header id="main-header" class="header"></header>
-        <nav id="cheatsheets-menu"class="cheatsheets-menu">
-            <a data-id="reset" href="#css-reset">Reset</a>
-            <a data-id="selectores" href="#css-selectores">Selectores</a>
-            <a data-id="variables" href="#css-variables">Variables</a>
-            <a data-id="caja" href="#css-caja">Caja</a>
-            <a data-id="flexbox" href="#css-flexbox">Flexbox</a>
-            <a data-id="responsive" href="#css-responsive">Responsive</a>
-            <a data-id="animaciones" href="#css-animaciones">Animaciones</a>
-            <a data-id="checklist" href="#css-checklist">Checklist</a>
-        </nav>
         <main class="cheatsheets">
             <h1 class="title">CSS3</h1>
             <p>Una guía de referencia rápida para <strong>CSS3</strong>, que abarca desde la preparación del <strong>reset</strong> e importación de variables hasta maquetación con <strong>Flexbox</strong>, diseño <strong>responsive (Mobile First)</strong> y animaciones fluidas.</p>
+            <nav id="cheatsheets-menu" class="cheatsheets-menu" aria-label="Índice de la guía de CSS">
+                <a data-id="reset" href="#css-reset">Reset</a>
+                <a data-id="selectores" href="#css-selectores">Selectores</a>
+                <a data-id="variables" href="#css-variables">Variables</a>
+                <a data-id="caja" href="#css-caja">Caja</a>
+                <a data-id="flexbox" href="#css-flexbox">Flexbox</a>
+                <a data-id="responsive" href="#css-responsive">Responsive</a>
+                <a data-id="animaciones" href="#css-animaciones">Animaciones</a>
+                <a data-id="checklist" href="#css-checklist">Checklist</a>
+            </nav>
             <section>
                 <article id="css-reset">
                     <h2>1. Reset Inicial y Reglas Base</h2>
@@ -96,7 +96,7 @@ input[type="email"] { border-color: #3a8de0; }
                             </code>
                         </pre>
                     <ol>
-                        <li>Orden de especificidad: !important &gt; #id &gt; .clase / :pseudo-clase &gt; etiqueta.</li>
+                        <li>Especificidad: Cuando las declaraciones tienen la misma prioridad en la cascada, se comparan sus selectores: ID &gt; clase, atributo o pseudoclase &gt; tipo o pseudoelemento. <code>!important</code> afecta a la prioridad de la cascada, pero no es un nivel de especificidad.</li>
                         <li>Buenas prácticas: Se recomienda usar clases (.class) para estilos visuales reutilizables en lugar de IDs (#id).</li>
                         <li>Pseudo-clases: Permiten aplicar estilos según el estado interactivo del usuario (:hover, :focus, :disabled).</li>
                     </ol>
@@ -282,7 +282,7 @@ body {
 }</code>
                         </pre>
                     <ol>
-                        <li>transform y opacity: Se procesan en la GPU, evitando recalcular el layout de la página para obtener 60 FPS.</li>
+                        <li><code>transform</code> y <code>opacity</code>: Suelen ser buenas propiedades para animar porque no suelen provocar recálculos de layout. El navegador puede optimizarlas mediante composición, pero no se garantiza el uso de GPU ni una tasa de 60 FPS.</li>
                         <li>transition: Define la duración y aceleración de cambios de estado (como :hover o :focus).</li>
                         <li>@keyframes: Define los pasos clave (porcentajes de 0% a 100%) de una secuencia animada.</li>
                     </ol>

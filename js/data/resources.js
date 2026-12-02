@@ -256,6 +256,65 @@ const resources = [
         note: "Repositorio de iconos en múltiples estilos y formatos."
       }
     ]
+  },
+  {
+    category: "APIs & Integraciones",
+    items: [
+      {
+        title: "PokéAPI v2",
+        url: "https://pokeapi.co/v2",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "Documentación e información de la API REST de Pokémon; respeta el uso razonable y cachea las respuestas."
+      },
+      {
+        title: "WeatherAPI",
+        url: "https://www.weatherapi.com/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "Datos meteorológicos actuales, pronósticos e históricos; requiere una clave API."
+      },
+      {
+        title: "Open-Meteo",
+        url: "https://open-meteo.com/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "Pronósticos y datos meteorológicos históricos; acceso sin clave para uso no comercial."
+      },
+      {
+        title: "Pokémon TCG API",
+        url: "https://docs.pokemontcg.io/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "API para consultar cartas y colecciones de Pokémon TCG; la clave es opcional, pero aumenta los límites."
+      },
+      {
+        title: "Scryfall API",
+        url: "https://scryfall.com/docs/api",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "Datos de cartas y sets de Magic: The Gathering; respeta sus límites y requisitos de cabeceras."
+      },
+      {
+        title: "YGOPRODeck API",
+        url: "https://ygoprodeck.com/api-guide/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "API v7 para consultar cartas de Yu-Gi-Oh!; cachea las respuestas y respeta sus límites."
+      },
+      {
+        title: "Lorcana API",
+        url: "https://lorcana-api.com/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "API comunitaria y no oficial para consultar cartas de Disney Lorcana."
+      },
+      {
+        title: "BoardGameGeek XML API2",
+        url: "https://boardgamegeek.com/wiki/page/BGG_XML_API2",
+        icon: "https://cdn.simpleicons.org/boardgamegeek/4285F4",
+        note: "Documentación de la API XML de BoardGameGeek para consultar juegos, expansiones y colecciones."
+      },
+      {
+        title: "IGDB API",
+        url: "https://api-docs.igdb.com/",
+        icon: "https://cdn.simpleicons.org/twitch/9146FF",
+        note: "Catálogo de videojuegos que incluye plataformas PlayStation; requiere OAuth de Twitch y credenciales gestionadas en servidor."
+      }
+    ]
   }
 ];
 

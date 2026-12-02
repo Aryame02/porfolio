@@ -6,7 +6,7 @@ const header = `
         alt="Logo del portfolio: iniciales DR en fondo azul"
         />
     </a>
-    <nav id="header-nav" class="header-nav">
+    <nav id="header-nav" class="header-nav" aria-label="Navegación principal">
         <ul class="header-menu">
             <li><a href="about.html">About</a></li>
             <li><a href="index.html#skills">Skills</a></li>
