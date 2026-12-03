@@ -1,6 +1,7 @@
 const header = `
     <a href="index.html">
         <img
+        id="logo"
         class="logo"
         src="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
         alt="Logo del portfolio: iniciales DR en fondo azul"
@@ -32,6 +33,8 @@ const header = `
         <span></span>
         <span></span>
     </button>
+
+    <div id="message-container" class="message-container invisible"></div>
 `;
 
 const footer = `

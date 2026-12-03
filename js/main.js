@@ -5,6 +5,7 @@ import { getSkills } from './utils/skillsList.js';
 import { cheatsheetCards, cheatsheetMenuClick } from './utils/cheatsheetsList.js';
 import { resourcesGenerator } from './utils/resourcesGenerator.js';
 import { getWeather } from './utils/weather.js';
+import { messagesEventListener } from './utils/messages.js';
 
 //Cargamos el header y el footer
 const mainHeader = document.querySelector("#main-header");
@@ -38,6 +39,9 @@ const resourcesNav = document.querySelector("#resources-nav");
 if (resourcesNav) {
     resourcesGenerator();
 }
+
+//Cargamos el event listener de los mensajes
+messagesEventListener();
 
 //Cargamos el widget del tiempo
 getWeather();

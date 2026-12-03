@@ -1,3 +1,4 @@
+import { showMessage } from "./messages.js";
 const WEATHER_API = `https://api.weatherapi.com/v1/current.json`;
 const WEATHER_API_KEY = "1212eef5a62b4fc5afc221746260212";
 
@@ -15,7 +16,19 @@ const obtenerUbicacion = () => {
         navigator.geolocation.getCurrentPosition(
             (position) => {resolve(position)},
             (error) => {
-                reject(new Error(`Error al obtener la ubicación: ${error.message}`));
+                let errorMessage = error.message;
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        errorMessage  = "permiso denegado";
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        errorMessage = "posición no disponible";
+                        break;
+                    case error.TIMEOUT:
+                        errorMessage = "se ha agotado el tiempo de espera";
+                        break;
+                }
+                reject(new Error(`Error al obtener la ubicación: ${errorMessage}`));
             },
             locationOptions);
     });
@@ -26,9 +39,9 @@ const renderWeather = (current, location) => {
         <div class="weather-card">
             <div class="weather-info">
                 <img src="${current.condition.icon}" alt="${current.condition.text}">
-                <span>${current.temp_c} &deg;</span>
+                <span>${current.temp_c}&deg;C</span>
             </div>
-            <div class="weather-location">${location.name}</div>
+            <div class="weather-location" title="${location.name}">${location.name}</div>
         </div>
     `;
 }
@@ -38,7 +51,6 @@ const getWeather = async () => {
     if (!weatherWidget) {
         return;
     }
-
     try {
         const ubicacion = await obtenerUbicacion();
         const { latitude, longitude } = ubicacion.coords;
@@ -48,11 +60,17 @@ const getWeather = async () => {
             aqi: "no"
         });
         const response = await fetch(`${WEATHER_API}?${params}`);
+        if (!response.ok) {
+            const errorMessage = response.statusText ? response.statusText : "no se ha podido obtener los datos de la API";
+            throw new Error(`Error ${response.status}: ${errorMessage}`);
+        }
         const data = await response.json();
         const { current, location } = data;
         weatherWidget.innerHTML = renderWeather(current, location);
     } catch (error) {
-        console.error(error.message);
+        const message = document.querySelector("#message-container");
+        message.innerHTML = showMessage(error.message, true);
+        message.classList.remove("invisible");
     }
 }
 

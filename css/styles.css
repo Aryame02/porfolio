@@ -12,6 +12,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
+  scrollbar-gutter: stable;
 }
 
 html:has(.cheatsheets) {
@@ -28,11 +29,15 @@ strong {
 }
 
 .invisible {
-  display: none;
+  display: none !important;
 }
 
 .no-transition {
   transition: none;
+}
+
+.no-scroll {
+  overflow: hidden;
 }
 
 body.dark-mode {
@@ -302,8 +307,6 @@ body.dark-mode .sobre-mi article .polaroid{
   display: flex;
   justify-content: center;
   align-items: center;
-  border-top: 3px solid var(--color-background);
-  border-bottom: 3px solid var(--color-background);
   margin: var(--spacing-xl) 0;
   padding: var(--spacing-m) 0;
   transform: rotate(-3deg);
@@ -312,6 +315,9 @@ body.dark-mode .sobre-mi article .polaroid{
 .polaroid div h2 {
   font-size: var(--font-size-xxxl);
   text-transform: uppercase;
+  border-top: 3px solid var(--color-main-text);
+  border-bottom: 3px solid var(--color-main-text);
+  padding: 0 var(--spacing-l);
 }
 
 .sobre-mi article .informacion {
@@ -499,6 +505,7 @@ footer ul {
 
 .footer p {
   padding: 0 var(--spacing-xxxl);
+  text-align: center;
 }
 
 .footer a {
@@ -541,6 +548,7 @@ footer ul {
   align-items: center;
   background-color: var(--color-surface);
   color: var(--color-main-text);
+  border-radius: var(--border-radius);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
@@ -739,6 +747,10 @@ code {
   padding: var(--spacing-xxs);
   justify-content: center;
   align-items: center;
+  height: var(--header-height);
+  background-color: 
+  color-mix(in srgb, var(--color-surface), var(--color-main-text) 10%);
+  border-radius: var(--border-radius);
 }
 
 .weather-info {
@@ -748,13 +760,63 @@ code {
 }
 
 .weather-info img {
-  height: 35px;
+  height: 30px;
   width: auto;
 }
 
 .weather-info span {
   font-size: var(--font-size-l);
   font-weight: var(--font-weight-bold);
+}
+
+.weather-location {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1rem;
+  max-width: 100px;
+}
+
+.message-container {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(1, 1, 1, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.message {
+  background-color: var(--color-background);
+  padding: var(--spacing-l);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-s);
+  border-radius: var(--border-radius);
+  margin: var(--spacing-s);
+  max-width: 550px;
+  max-height: calc(100vh - var(--spacing-l) - var(--spacing-s));
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.message p {
+  color: var(--color-main-text);
+}
+
+.buttonAccept {
+  background-color: var(--color-blue);
+  color: var(--color-blue-contrast);
+  border: none;
+  padding: var(--spacing-xs) var(--spacing-m);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
@@ -846,6 +908,10 @@ code {
 
   .cheatsheets {
     margin-top: var(--header-height);
+  }
+
+  .weather-card {
+    height: auto;
   }
 }
 
