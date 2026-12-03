@@ -21,25 +21,25 @@
     <header id="main-header" class="header"></header>
     <main>
       <h1 class="title">Contacto</h1>
-      <form action="#" method="POST" class="formulario">
+      <form id="contact-form" action="https://formsubmit.co/3ac584b90c6c6d8a5884faa077e702ee" method="POST" class="formulario">
         <fieldset>
           <legend>Datos Personales</legend>
           <div>
-            <label for="contacto-nombre">Nombre:</label>
+            <label for="nombre">Nombre:</label>
             <input
-              id="contacto-nombre"
+              id="nombre"
               type="text"
-              name="contacto-nombre"
+              name="nombre"
               placeholder="Daniel Rojas"
               required
             />
           </div>
           <div>
-            <label for="contacto-email">Email:</label>
+            <label for="email">Email:</label>
             <input
-              id="contacto-email"
+              id="email"
               type="email"
-              name="contacto-email"
+              name="email"
               placeholder="ejemplo@gmail.com"
               required
             />
@@ -48,29 +48,32 @@
         <fieldset>
           <legend>Mensaje</legend>
           <div>
-            <label for="contacto-asunto">Asunto:</label>
+            <label for="asunto">Asunto:</label>
             <input
-              id="contacto-asunto"
+              id="asunto"
               type="text"
-              name="contacto-asunto"
+              name="asunto"
               required
             />
           </div>
           <div>
-            <label for="contacto-mensaje">Mensaje:</label>
+            <label for="mensaje">Mensaje:</label>
             <textarea
-              name="contacto-mensaje"
-              id="contacto-mensaje"
+              name="mensaje"
+              id="mensaje"
               cols="30"
               rows="10"
               required
             ></textarea>
           </div>
         </fieldset>
-        <div class="formulario-botones">
+        <fieldset id="formulario-botones" class="formulario-botones">
           <button type="submit">Enviar</button>
           <button type="reset">Borrar</button>
-        </div>
+        </fieldset>
+        <div id="enviando-mensaje" class="enviando-mensaje invisible">
+          <span>&#9993; Enviando mensaje... </span>
+          <svg class="spinner" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from SVG Spinners by Utkarsh Verma - https://github.com/n3r4zzurr0/svg-spinners/blob/main/LICENSE --><circle cx="12" cy="3" r="0" fill="currentColor"><animate id="SVG4G6AvsmK" fill="freeze" attributeName="r" begin="0;SVGvWIhNcAr.end-0.5s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="16.5" cy="4.21" r="0" fill="currentColor"><animate id="SVGeE4wqdhI" fill="freeze" attributeName="r" begin="SVG4G6AvsmK.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="7.5" cy="4.21" r="0" fill="currentColor"><animate id="SVGvWIhNcAr" fill="freeze" attributeName="r" begin="SVG7bFLwcpj.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="19.79" cy="7.5" r="0" fill="currentColor"><animate id="SVGEevPNd9f" fill="freeze" attributeName="r" begin="SVGeE4wqdhI.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="4.21" cy="7.5" r="0" fill="currentColor"><animate id="SVG7bFLwcpj" fill="freeze" attributeName="r" begin="SVGQTNUCd1M.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="21" cy="12" r="0" fill="currentColor"><animate id="SVGuBK1DdeV" fill="freeze" attributeName="r" begin="SVGEevPNd9f.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="3" cy="12" r="0" fill="currentColor"><animate id="SVGQTNUCd1M" fill="freeze" attributeName="r" begin="SVGGpgq51kq.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="19.79" cy="16.5" r="0" fill="currentColor"><animate id="SVG0SGXodLb" fill="freeze" attributeName="r" begin="SVGuBK1DdeV.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="4.21" cy="16.5" r="0" fill="currentColor"><animate id="SVGGpgq51kq" fill="freeze" attributeName="r" begin="SVGlDB0aenh.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="16.5" cy="19.79" r="0" fill="currentColor"><animate id="SVGjNSy9c1D" fill="freeze" attributeName="r" begin="SVG0SGXodLb.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="7.5" cy="19.79" r="0" fill="currentColor"><animate id="SVGlDB0aenh" fill="freeze" attributeName="r" begin="SVGq7gqkb6a.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle><circle cx="12" cy="21" r="0" fill="currentColor"><animate id="SVGq7gqkb6a" fill="freeze" attributeName="r" begin="SVGjNSy9c1D.begin+0.1s" calcMode="spline" dur="0.6s" keySplines="0,1,0,1;.53,0,.61,.73" keyTimes="0;.2;1" values="0;2;0"/></circle></svg></span></div>
       </form>
     </main>
     <footer id="main-footer" class="footer"></footer>

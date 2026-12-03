@@ -6,6 +6,7 @@ import { cheatsheetCards, cheatsheetMenuClick } from './utils/cheatsheetsList.js
 import { resourcesGenerator } from './utils/resourcesGenerator.js';
 import { getWeather } from './utils/weather.js';
 import { messagesEventListener } from './utils/messages.js';
+import { contact } from './utils/contact.js';
 
 //Cargamos el header y el footer
 const mainHeader = document.querySelector("#main-header");
@@ -45,3 +46,6 @@ messagesEventListener();
 
 //Cargamos el widget del tiempo
 getWeather();
+
+//Cargamos el event listener del contacto
+contact();

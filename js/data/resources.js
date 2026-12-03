@@ -127,6 +127,12 @@ const resources = [
         note: "Diseño de interfaces, prototipado y sistemas de diseño colaborativos."
       },
       {
+        title: "Icônes",
+        url: "https://icones.js.org/",
+        icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
+        note: "Buscador y explorador de colecciones de iconos SVG para proyectos web."
+      },
+      {
         title: "Netlify",
         url: "https://www.netlify.com/",
         icon: "https://cdn.simpleicons.org/netlify/00C7B7",
@@ -143,6 +149,12 @@ const resources = [
         url: "https://www.cssportal.com/css-flexbox-generator/",
         icon: "https://cdn.simpleicons.org/css/663399",
         note: "Generador visual para probar configuraciones de Flexbox y exportar su CSS."
+      },
+      {
+        title: "Photopea",
+        url: "https://www.photopea.com/",
+        icon: "https://cdn.simpleicons.org/figma/F24E1E",
+        note: "Editor gráfico online para editar PSD e imágenes directamente desde el navegador."
       }
     ]
   },
@@ -277,6 +289,12 @@ const resources = [
         url: "https://open-meteo.com/",
         icon: "https://cdn.simpleicons.org/googlechrome/4285F4",
         note: "Pronósticos y datos meteorológicos históricos; acceso sin clave para uso no comercial."
+      },
+      {
+        title: "FormSubmit.co",
+        url: "https://formsubmit.co/",
+        icon: "https://cdn.simpleicons.org/html5/E34F26",
+        note: "Servicio para recibir envíos de formularios HTML y reenviarlos al correo configurado, sin crear un backend propio."
       },
       {
         title: "Nominatim (OpenStreetMap)",
