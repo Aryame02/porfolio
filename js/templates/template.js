@@ -34,8 +34,6 @@ const header = `
         <span></span>
         <span></span>
     </button>
-
-    <div id="message-container" class="message-container invisible"></div>
 `;
 
 const footer = `

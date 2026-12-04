@@ -35,15 +35,11 @@ const contact = () => {
             if (data.success !== "true") {
                 throw new Error("Hubo un problema al enviar el correo");
             }
-            const message = document.querySelector("#message-container");
-            message.innerHTML = showMessage("Correo enviado con éxito", false);
-            message.classList.remove("invisible");
+            showMessage("Correo enviado con éxito", "SUCCESS");
             form.reset();
         } catch (error) {
             const errorMessage = error.message ? error.message : "Ha habido un error, inténtelo de nuevo";
-            const message = document.querySelector("#message-container");
-            message.innerHTML = showMessage(errorMessage, true);
-            message.classList.remove("invisible");
+            showMessage(errorMessage, "ERROR");
         } finally {
             formButtons.classList.remove("invisible");
             formButtons.disabled = false;

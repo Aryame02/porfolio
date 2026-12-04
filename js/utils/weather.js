@@ -68,9 +68,7 @@ const getWeather = async () => {
         const { current, location } = data;
         weatherWidget.innerHTML = renderWeather(current, location);
     } catch (error) {
-        const message = document.querySelector("#message-container");
-        message.innerHTML = showMessage(error.message, true);
-        message.classList.remove("invisible");
+        showMessage(error.message, "ERROR");
     }
 }
 
