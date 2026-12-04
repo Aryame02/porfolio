@@ -7,6 +7,7 @@ import { resourcesGenerator } from './utils/resourcesGenerator.js';
 import { getWeather } from './utils/weather.js';
 import { messagesEventListener } from './utils/messages.js';
 import { contact } from './utils/contact.js';
+import { projectsLists } from './utils/projectsLists.js';
 
 //Cargamos el header y el footer
 const mainHeader = document.querySelector("#main-header");
@@ -36,10 +37,7 @@ cheatsheetCards();
 cheatsheetMenuClick();
 
 //Cargamos los recursos
-const resourcesNav = document.querySelector("#resources-nav");
-if (resourcesNav) {
-    resourcesGenerator();
-}
+resourcesGenerator();
 
 //Cargamos el event listener de los mensajes
 messagesEventListener();
@@ -49,3 +47,6 @@ getWeather();
 
 //Cargamos el event listener del contacto
 contact();
+
+//Cargamos los proyectos
+projectsLists();

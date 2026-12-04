@@ -99,7 +99,7 @@ body {
   width: 100%;
   padding: 0 var(--spacing-xxxl);
   gap: var(--spacing-xxxl);
-  max-width: 600px;
+  max-width: 733px;
 }
 
 .logo {
@@ -193,6 +193,7 @@ main {
   border-bottom: 3px solid var(--color-blue);
   width: fit-content;
   color: var(--color-main-text);
+  margin: var(--spacing-l) 0;
 }
 
 .formulario {
@@ -342,7 +343,7 @@ body.dark-mode .sobre-mi article .polaroid{
   margin: var(--spacing-l) 0;
 }
 
-.link-redes a {
+.main-button {
   background-color: var(--color-blue);
   padding: var(--spacing-s) var(--spacing-xl);
   color: var(--color-blue-contrast);
@@ -356,7 +357,7 @@ body.dark-mode .sobre-mi article .polaroid{
   text-align: center;
 }
 
-.link-redes a:hover {
+.main-button:hover {
   background-color: var(--color-background);
   color: var(--color-blue);
   border: 2px solid var(--color-blue);
@@ -477,7 +478,7 @@ body.dark-mode .sobre-mi article .polaroid{
   flex-wrap: wrap;
 }
 
-.skill-card li {
+.tag {
   font-size: var(--font-size-s);
   font-weight: var(--font-weight-bold);
   padding: var(--spacing-xxs) var(--spacing-s);
@@ -832,7 +833,62 @@ code {
   color: var(--color-main-text);
 }
 
-@media (max-width: 768px) {
+.projects-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-l);
+}
+
+.project-card {
+  background: var(--color-surface);
+  color: var(--color-main-text);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  box-shadow: 5px 5px 5px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 calc(50% - var(--spacing-l));
+  flex-wrap: wrap;
+  min-width: 380px;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card h3 {
+  color: var(--color-blue);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+  width: 100%;
+}
+
+.project-card p {
+  padding: var(--spacing-l) 0;
+  font-size: var(--font-size-m);
+  width: 100%;
+}
+
+.project-tags {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+  padding: var(--spacing-m) 0;
+}
+
+.project-buttons {
+  display: flex;
+  gap: var(--spacing-xxxl);
+  margin: var(--spacing-l) 0;
+  justify-content: center;
+}
+
+@media (max-width: 845px) {
   .menu-hamburguesa {
     display: flex;
   }

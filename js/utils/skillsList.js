@@ -12,7 +12,7 @@ const getSkills = () => {
                     <h2>${skill.name.toUpperCase()}</h2>
                     <h3>${skill.level.toUpperCase()}</h3>
                     <p>${skill.description}</p>
-                    <ul>${skill.tags.map((tag) => `<li>${tag}</li>`).join("")}</ul>
+                    <ul>${skill.tags.map((tag) => `<li class="tag">${tag}</li>`).join("")}</ul>
                 </div>
             `
         );

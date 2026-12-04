@@ -38,6 +38,7 @@ const contact = () => {
             const message = document.querySelector("#message-container");
             message.innerHTML = showMessage("Correo enviado con éxito", false);
             message.classList.remove("invisible");
+            form.reset();
         } catch (error) {
             const errorMessage = error.message ? error.message : "Ha habido un error, inténtelo de nuevo";
             const message = document.querySelector("#message-container");
