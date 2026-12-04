@@ -1,0 +1,87 @@
+@import url(vars.css);
+
+.resources-section p {
+    color: var(--color-main-text);
+    font-size: var(--font-size-m);
+    padding: var(--spacing-m) 0;
+}
+
+.resources-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-m);
+}
+
+.categories-button {
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-main-text);
+    font-size: var(--font-size-s);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.categories-button:hover {
+    color: var(--color-blue);
+}
+
+.categories-button.active {
+    background-color: var(--color-blue);
+    color: var(--color-blue-contrast);
+}
+
+.resources-container {
+    display: none;
+}
+
+.resources-container.active {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-m);
+}
+
+.resource-card {
+    display: flex;
+    flex: 1 1 calc(25% - var(--spacing-m));
+    padding: var(--spacing-m);
+    margin: var(--spacing-l);
+    gap: var(--spacing-l);
+    min-width: 220px;
+    border-left: 3px solid var(--color-blue);
+    border-radius: var(--border-radius);
+    align-items: center;
+    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
+    background-color: color-mix(in srgb, var(--color-surface), black 5%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-left 0.3s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 1px 3px 5px 5px rgba(0, 0, 0, 0.3);
+    border-left: 3px solid var(--color-accent);
+}
+
+.resource-card h2,
+.resource-card-text p {
+    font-size: var(--font-size-s);
+    color: var(--color-main-text);
+    padding: 0;
+}
+
+.resource-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    font-size: var(--font-size-s);
+    color: var(--color-main-text);
+    padding: 0;
+}
+
+.resource-card img {
+    height: 50px;
+    width: auto;
+}

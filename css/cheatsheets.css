@@ -1,0 +1,97 @@
+@import url(vars.css);
+
+html:has(.cheatsheets) {
+    scroll-padding-top: calc(var(--cheatsheet-header-height) + var(--header-height));
+}
+
+.cheatsheets {
+    color: var(--color-main-text);
+    margin-top: var(--header-height);
+}
+
+.cheatsheets-menu {
+    position: sticky;
+    top: var(--header-height);
+    height: var(--cheatsheet-header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    background-color: var(--color-surface);
+    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.4);
+    flex-wrap: wrap;
+    gap: var(--spacing-m);
+}
+
+.cheatsheets-menu a {
+    position: relative;
+    font-weight: var(--font-weight-light);
+    transition: color 0.3s ease, border 0.1s ease;
+    color: var(--color-main-text);
+}
+
+.cheatsheets-menu a:not(.active):hover::after {
+    width: 100%;
+}
+
+.cheatsheets-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-blue);
+    transition: width 0.3s ease;
+}
+
+.cheatsheets-menu a.active::after {
+    transition: none;
+}
+
+.cheatsheets-menu a.active {
+    border-top: 3px solid var(--color-blue);
+    border-bottom: 3px solid var(--color-blue);
+}
+
+.cheatsheets p {
+    padding: var(--spacing-m) 0;
+}
+
+.cheatsheets h2 {
+    padding: var(--spacing-xxxl) 0 var(--spacing-xs) 0;
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-blue);
+}
+
+pre {
+    color: var(--color-code-text);
+    background-color: var(--color-code-background);
+    padding: var(--spacing-m);
+    border-left: 3px solid var(--color-blue);
+    margin: var(--spacing-m);
+}
+
+.cheatsheets ol {
+    padding: 0 var(--spacing-xxxl);
+}
+
+.cheatsheets ol li {
+    list-style-type: disc;
+}
+
+code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 845px) {
+    .cheatsheets-menu {
+        display: none;
+    }
+
+    .cheatsheets {
+        margin-top: var(--header-height);
+    }
+}

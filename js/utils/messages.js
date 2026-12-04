@@ -77,7 +77,6 @@ const showMessage = (message, type = "INFO") => {
     messageDiv.className = "message";
 
     const messageLogo = document.createElement("p");
-    messageLogo.className = "message-logo";
     messageLogo.innerHTML = icon;
 
     const messageText = document.createElement("p");
@@ -85,7 +84,7 @@ const showMessage = (message, type = "INFO") => {
     messageText.id = "message-text"
 
     const acceptButton = document.createElement("button");
-    acceptButton.className = "buttonAccept";
+    acceptButton.className = "buttonAccept main-button";
     acceptButton.textContent = "Aceptar";
     acceptButton.type = "button";
 
@@ -95,7 +94,6 @@ const showMessage = (message, type = "INFO") => {
 
     //Por temas de accesibilidad se usará un dialog
     const dialog = document.createElement("dialog");
-    dialog.id = "message-container";
     dialog.className = "message-container";
     dialog.setAttribute("aria-label", ariaLabel[type.toUpperCase()] ?? "Información");
     dialog.setAttribute("aria-describedby", "message-text");
