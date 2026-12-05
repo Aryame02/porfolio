@@ -1,5 +1,3 @@
-@import url(vars.css);
-
 .resources-section p {
     color: var(--color-main-text);
     font-size: var(--font-size-m);
@@ -84,4 +82,8 @@
 .resource-card img {
     height: 50px;
     width: auto;
+}
+
+body.dark-mode .resource-card {
+  background-color: color-mix(in srgb, var(--color-surface), white 5%);
 }

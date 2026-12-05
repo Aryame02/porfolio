@@ -1,5 +1,3 @@
-@import url(vars.css);
-
 html:has(.cheatsheets) {
     scroll-padding-top: calc(var(--cheatsheet-header-height) + var(--header-height));
 }

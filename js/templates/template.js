@@ -1,4 +1,6 @@
+//Se pondrá un enlace "skip-menu" para poder saltar al contenido principal sin pasar por el menú para los lectores de pantalla
 const header = `
+    <a class="skip-menu" href="#main-content">Ir al contenido principal</a>
     <a href="index.html">
         <img
         id="logo"

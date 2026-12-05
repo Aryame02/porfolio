@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url(vars.css);
 
 @keyframes heartbeat {
   0% {transform: scale(1);}
@@ -64,6 +63,20 @@ body {
   transition: all 0.3s ease;
 }
 
+.skip-menu {
+  position: absolute;
+  top: -50px;
+  background-color: var(--color-surface);
+  color: var(--color-main-text);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-s);
+}
+
+.skip-menu:focus {
+  top: var(--header-height);
+  margin-top: var(--spacing-xs);
+}
+
 .header {
   position: fixed;
   display: flex;
@@ -77,6 +90,7 @@ body {
   z-index: 1000;
   justify-content: space-between;
   padding-right: var(--spacing-s);
+  align-items: center;
 }
 
 .header-nav {
@@ -97,6 +111,7 @@ body {
 }
 
 .logo {
+  display: block;
   height: 50px;
   width: auto;
 }
@@ -247,10 +262,6 @@ footer ul {
   padding: var(--spacing-xs);
 }
 
-body.dark-mode .resource-card {
-  background-color: color-mix(in srgb, var(--color-surface), white 5%);
-}
-
 .weather-card {
   display: flex;
   flex-direction: column;
@@ -335,10 +346,11 @@ body.dark-mode .resource-card {
   .header-nav {
     display: flex;
     align-items: flex-start;
-    margin-top: var(--header-height);
+    top: var(--header-height);
     position: fixed;
     right: -100vh;
     width: auto;
+    overflow-y: auto;
     visibility: hidden;
     transition: right 0.3s ease, visibility 0.3s ease;
   }

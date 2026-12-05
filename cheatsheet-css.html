@@ -4,6 +4,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="./css/reset.css" />
+        <link rel="stylesheet" href="./css/vars.css" />
         <link rel="stylesheet" href="./css/styles.css" />
         <link rel="stylesheet" href="./css/cheatsheets.css" />
         <meta
@@ -14,13 +15,13 @@
         <link
         rel="icon"
         href="https://res.cloudinary.com/gzec1bvi/image/upload/v1793211988/Logo_Portfolio.jpg"
-        type="image/x-icon"
+        type="image/jpeg"
         />
         <script type="module" src="./js/main.js"></script>
     </head>
     <body>
-        <header id="main-header" class="header"></header>
-        <main class="cheatsheets">
+        <header id="main-header" class="header" tabindex="-1"></header>
+        <main id="main-content" class="cheatsheets">
             <h1 class="title">CSS3</h1>
             <p>Una guía de referencia rápida para <strong>CSS3</strong>, que abarca desde la preparación del <strong>reset</strong> e importación de variables hasta maquetación con <strong>Flexbox</strong>, diseño <strong>responsive (Mobile First)</strong> y animaciones fluidas.</p>
             <nav id="cheatsheets-menu" class="cheatsheets-menu" aria-label="Índice de la guía de CSS">
@@ -253,7 +254,7 @@ body {
                 </article>
                 <article id="css-animaciones">
                     <h2>7. Transformaciones, Transiciones y Animaciones</h2>
-                    <p>Efectos visuales fluidos gestionados por hardware (GPU) para mejorar la experiencia de usuario e interactividad.</p>
+                    <p>Las transiciones y animaciones pueden mejorar la percepción de fluidez, pero su rendimiento depende de las propiedades elegidas, el navegador y el dispositivo.</p>
                     <pre>
 <code>/* Transición suave en hover */
 .card-hover {

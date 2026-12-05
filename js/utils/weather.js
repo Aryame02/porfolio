@@ -35,15 +35,32 @@ const obtenerUbicacion = () => {
 }
 
 const renderWeather = (current, location) => {
-    return `
-        <div class="weather-card">
-            <div class="weather-info">
-                <img src="${current.condition.icon}" alt="${current.condition.text}">
-                <span>${current.temp_c}&deg;C</span>
-            </div>
-            <div class="weather-location" title="${location.name}">${location.name}</div>
-        </div>
-    `;
+    //Se crea con createElement por seguridad al poner datos de una API
+    const weatherCard = document.createElement("div");
+    weatherCard.className = "weather-card";
+
+    const weatherInfo = document.createElement("div");
+    weatherInfo.className = "weather-info";
+
+    const weatherIcon = document.createElement("img");
+    weatherIcon.src = current.condition.icon;
+    weatherIcon.alt = current.condition.text;
+
+    const degrees = document.createElement("span");
+    degrees.textContent = `${current.temp_c}°C`;
+
+    const weatherLocation = document.createElement("div");
+    weatherLocation.className = "weather-location";
+    weatherLocation.title = location.name;
+    weatherLocation.textContent = location.name;
+
+    weatherInfo.appendChild(weatherIcon);
+    weatherInfo.appendChild(degrees);
+
+    weatherCard.appendChild(weatherInfo);
+    weatherCard.appendChild(weatherLocation);
+
+    return weatherCard;
 }
 
 const getWeather = async () => {    
@@ -66,7 +83,7 @@ const getWeather = async () => {
         }
         const data = await response.json();
         const { current, location } = data;
-        weatherWidget.innerHTML = renderWeather(current, location);
+        weatherWidget.appendChild(renderWeather(current, location));
     } catch (error) {
         showMessage(error.message, "ERROR");
     }
